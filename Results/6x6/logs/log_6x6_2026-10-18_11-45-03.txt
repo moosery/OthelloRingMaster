@@ -1,0 +1,21 @@
+OthelloRingMaster! (Version 1.6.6)
+Ring<->row-major GPU boundary conversion: PASS
+  WARNING: Y: cannot read its size and free space (Windows error 3); it will be reported unavailable
+Detected 4 drive(s):
+  D:  NVMe  disk#2  spindles=1  total=3.64 TB  free=3.57 TB  usable=3.37 TB
+       bench: Write: 4066 MB/s  Read: 3564 MB/s  [2026-10-12 10:47:36]
+  E:  NVMe  disk#3  spindles=1  total=3.64 TB  free=3.57 TB  usable=3.37 TB
+       bench: Write: 3619 MB/s  Read: 4728 MB/s  [2026-10-12 10:47:38]
+  F:  HDD   disk#0  spindles=1  total=9.10 TB  free=9.10 TB  usable=8.90 TB
+       bench: Write: 236 MB/s  Read: 240 MB/s  [2026-10-12 10:48:22]
+  Y:  [unavailable]
+GPU [0]: NVIDIA GeForce RTX 5080  (sm_120)
+  SMs                : 84  x  1536 threads/SM  (warp=32)
+  VRAM               : 16 GB
+  L2 Cache           : 64 MB
+  Async Engines      : 1
+  Host Wait Mode     : blocking-sync  (device flags 0xc)
+  Optimal Batch Size : 65536
+Allocating 52.1 GB of buffers...
+Allocation complete.
+FATAL (exit code 39): [2026-10-18 11:45:08] Store drive Y: is not accessible (disconnected network drive? needs Windows credentials re-entered after a reboot?). Refusing to proceed -- treating an unreachable store drive as an empty/fresh store would silently wipe real in-progress work on the other drives. Reconnect Y: and restart.

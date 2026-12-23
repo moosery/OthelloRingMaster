@@ -1,0 +1,369 @@
+OthelloRingMaster! (Version 1.6.4)
+Ring<->row-major GPU boundary conversion: PASS
+    Benchmarking D: (1024 MB x 5 passes, pass 1 discarded)...
+      pass 1 (warmup) discarded
+      pass 2: write 4072 MB/s  read 3544 MB/s
+      pass 3: write 4043 MB/s  read 3580 MB/s
+      pass 4: write 4081 MB/s  read 3549 MB/s
+      pass 5: write 4060 MB/s  read 3603 MB/s
+      Result: write 4066 MB/s  read 3564 MB/s
+    Benchmarking E: (1024 MB x 5 passes, pass 1 discarded)...
+      pass 1 (warmup) discarded
+      pass 2: write 3580 MB/s  read 4674 MB/s
+      pass 3: write 3657 MB/s  read 4553 MB/s
+      pass 4: write 3316 MB/s  read 4783 MB/s
+      pass 5: write 4307 MB/s  read 5023 MB/s
+      Result: write 3619 MB/s  read 4728 MB/s
+    Benchmarking F: (1024 MB x 5 passes, pass 1 discarded)...
+      pass 1 (warmup) discarded
+      pass 2: write 238 MB/s  read 243 MB/s
+      pass 3: write 228 MB/s  read 237 MB/s
+      pass 4: write 240 MB/s  read 247 MB/s
+      pass 5: write 234 MB/s  read 237 MB/s
+      Result: write 236 MB/s  read 240 MB/s
+    Benchmarking Y: (1024 MB x 3 passes, pass 1 discarded)...
+      pass 1 (warmup) discarded
+      pass 2: write 160 MB/s  read 277 MB/s
+      pass 3: write 159 MB/s  read 280 MB/s
+      Result: write 159 MB/s  read 278 MB/s
+Detected 4 drive(s):
+  D:  NVMe  disk#2  spindles=1  total=3.64 TB  free=1.97 TB  usable=1.77 TB
+       bench: Write: 4066 MB/s  Read: 3564 MB/s  [2026-10-12 10:47:36]
+  E:  NVMe  disk#3  spindles=1  total=3.64 TB  free=1.91 TB  usable=1.72 TB
+       bench: Write: 3619 MB/s  Read: 4728 MB/s  [2026-10-12 10:47:38]
+  F:  HDD   disk#0  spindles=1  total=9.10 TB  free=9.10 TB  usable=8.90 TB
+       bench: Write: 236 MB/s  Read: 240 MB/s  [2026-10-12 10:48:22]
+  Y:  NAS   disk#-1  spindles=0  total=40.75 TB  free=29.95 TB  usable=29.75 TB
+       bench: Write: 159 MB/s  Read: 278 MB/s  [2026-10-12 10:48:52]
+GPU [0]: NVIDIA GeForce RTX 5080  (sm_120)
+  SMs                : 84  x  1536 threads/SM  (warp=32)
+  VRAM               : 16 GB
+  L2 Cache           : 64 MB
+  Async Engines      : 1
+  Optimal Batch Size : 65536
+Allocating 51.4 GB of buffers...
+Allocation complete.
+Purging previous run data...
+  Deleting merge-writer dir: D:\OthelloRingMaster\Store\writerDir
+  Deleting merge-writer dir: E:\OthelloRingMaster\Store\writerDir
+  Deleting merge dir: F:\OthelloRingMaster\Store\mergeDir
+  Store dir kept (fresh run or resuming from level 0).
+Purge complete.
+
+Solver configuration:
+  Board size         : 6x6  (levels 0..32)
+  MW (writer) drives : 2
+  Flusher threads    : 4
+  iMerge threads     : 4  (drive-space-low 20 GB)
+  Consolidator thrds : 8  (master: event-driven, size cap 100 GB)
+  Audit interval     : 120 sec
+  GPU threads        : 1
+  Stats port         : 17532
+  Store format       : all files .rsfz (delta+varint compressed)
+  LZ4 drives         : DEFY (varint+LZ4 -> .rsfzl)
+  Ping-pong buf      : 4.0 MB
+  MW buf             : 25.7 GB x 2 threads
+  GPU accum capacity : 239504876 boards
+  Merge-writer dirs:
+    [0] D:\OthelloRingMaster\Store\writerDir
+    [1] E:\OthelloRingMaster\Store\writerDir
+  Merge dirs:
+    [0] F:\OthelloRingMaster\Store\mergeDir
+  Store merge dir    : Y:\OthelloRingMaster\Store\storeMergeDir
+  Store dir          : Y:\OthelloRingMaster\Store\storeDir
+
+CreateSeedFile: wrote level-0 seed under 'Y:\OthelloRingMaster\Store\storeDir' (1 board)
+
+  Lv        BoardsIn       NewBoards         Pass         GpuDups         MrgDups       UniqueOut      Ends  MaxMv    Fls      SlvGB      MrgGB    SlvTm(s)    MrgTm(s)    TotTm(s)       SlvNs/b       MrgNs/b       TotNs/b  DateTime
+  --  --------------  --------------  ----------  --------------  --------------  --------------  --------  -----  -----  ---------  ---------  ----------  ----------  ----------  ------------  ------------  ------------  -------------------
+Stats listener running on port 17532
+GpuFeederJob: no nested-index data for level 0 white, skipping
+Level 0: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 0 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 0 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 0 black -- no files
+EndOfLevelMerge: level 0 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (1 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 0 merge-output dedup -- white: 1 in -> 1 unique (0.00% dup)  |  black: 0 in -> 0 unique (0.00% dup)
+   0               1               4           0               3               0               1         0      4      1       0.00       0.00       0.375       0.048       0.423     374519900      48408600     422928500  2026-10-12 10:48:58
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+GpuFeederJob: no nested-index data for level 1 black, skipping
+Level 1: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 1 merge-input breakdown -- white: 0 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 1 white -- no files
+EndOfLevelMerge: level 1 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (3 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 1 merge-output dedup -- white: 0 in -> 0 unique (0.00% dup)  |  black: 3 in -> 3 unique (0.00% dup)
+   1               1               3           0               0               0               3         0      3      1       0.00       0.00       0.156       0.094       0.250     156361500      93995300     250356800  2026-10-12 10:48:59
+      D:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+GpuFeederJob: no nested-index data for level 2 white, skipping
+Level 2: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 2 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 2 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (4 unique boards, 0.00 GB)
+EndOfLevelMerge: level 2 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (10 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 2 merge-output dedup -- white: 4 in -> 4 unique (0.00% dup)  |  black: 10 in -> 10 unique (0.00% dup)
+   2               3              14           0               0               0              14         0      5      1       0.00       0.00       0.152       0.052       0.204      50693466      17297566      67991033  2026-10-12 10:48:59
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 3: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 3 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 3 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (31 unique boards, 0.00 GB)
+EndOfLevelMerge: level 3 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (29 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 3 merge-output dedup -- white: 31 in -> 31 unique (0.00% dup)  |  black: 29 in -> 29 unique (0.00% dup)
+   3              14              61           0               1               0              60         0      6      1       0.00       0.00       0.155       0.039       0.194      11090792       2775571      13866364  2026-10-12 10:48:59
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 4: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 4 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 4 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (99 unique boards, 0.00 GB)
+EndOfLevelMerge: level 4 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (215 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 4 merge-output dedup -- white: 99 in -> 99 unique (0.00% dup)  |  black: 215 in -> 215 unique (0.00% dup)
+   4              60             332           0              18               0             314         0      9      1       0.00       0.00       0.161       0.036       0.197       2690328        595768       3286096  2026-10-12 10:48:59
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 5: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 5 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 5 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (811 unique boards, 0.00 GB)
+EndOfLevelMerge: level 5 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (821 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 5 merge-output dedup -- white: 821 in -> 821 unique (0.00% dup)  |  black: 811 in -> 811 unique (0.00% dup)
+   5             314            1751           0             119               0            1632         0     11      1       0.00       0.00       0.148       0.046       0.195        472758        147561        620319  2026-10-12 10:48:59
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 6: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 6 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 6 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (5664 unique boards, 0.00 GB)
+EndOfLevelMerge: level 6 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (3405 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 6 merge-output dedup -- white: 3405 in -> 3405 unique (0.00% dup)  |  black: 5664 in -> 5664 unique (0.00% dup)
+   6            1632           10242           0            1173               0            9069         0     12      1       0.00       0.00       0.157       0.040       0.197         95986         24553        120539  2026-10-12 10:49:00
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 7: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 7 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 7 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (27530 unique boards, 0.00 GB)
+EndOfLevelMerge: level 7 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (24434 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 7 merge-output dedup -- white: 24434 in -> 24434 unique (0.00% dup)  |  black: 27530 in -> 27530 unique (0.00% dup)
+   7            9069           58953           0            6989               0           51964         0     14      1       0.00       0.00       0.159       0.056       0.215         17551          6128         23680  2026-10-12 10:49:00
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 8: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 8 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 8 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (121403 unique boards, 0.00 GB)
+EndOfLevelMerge: level 8 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (171562 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 8 merge-output dedup -- white: 121403 in -> 121403 unique (0.00% dup)  |  black: 171562 in -> 171562 unique (0.00% dup)
+   8           51979          356023          15           63058               0          292965         0     15      1       0.00       0.00       0.161       0.351       0.512          3098          6761          9859  2026-10-12 10:49:00
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 9: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 9 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 9 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (789314 unique boards, 0.00 GB)
+EndOfLevelMerge: level 9 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (916945 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 9 merge-output dedup -- white: 789314 in -> 789314 unique (0.00% dup)  |  black: 916945 in -> 916945 unique (0.00% dup)
+   9          292981         2095667          16          389408               0         1706259        16     16      1       0.00       0.00       0.175       0.461       0.637           598          1574          2173  2026-10-12 10:49:01
+      D:  files=   2      0.00 GB on disk  (    0.03 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.01 GB uncomp)  free= 30644.17 GB
+
+Level 10: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 10 merge-input breakdown -- white: 1 files (0.01 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.01 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 10 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (4012518 unique boards, 0.01 GB)
+EndOfLevelMerge: level 10 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (5277204 unique boards, 0.01 GB)
+DoEndOfLevelMerge: level 10 merge-output dedup -- white: 4012518 in -> 4012518 unique (0.00% dup)  |  black: 5277204 in -> 5277204 unique (0.00% dup)
+  10         1706613        12417234         354         3127512               0         9289722         9     17      1       0.02       0.02       0.305       0.552       0.857           178           323           502  2026-10-12 10:49:02
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.02 GB on disk  (    0.14 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.02 GB on disk  (    0.05 GB uncomp)  free= 30644.15 GB
+
+Level 11: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 11 merge-input breakdown -- white: 1 files (0.05 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.05 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 11 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (23977178 unique boards, 0.04 GB)
+EndOfLevelMerge: level 11 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (27099788 unique boards, 0.05 GB)
+DoEndOfLevelMerge: level 11 merge-output dedup -- white: 23977178 in -> 23977178 unique (0.00% dup)  |  black: 27099788 in -> 27099788 unique (0.00% dup)
+  11         9290625        70099182         903        19022216               0        51076966       281     19      1       0.10       0.09       1.001       1.960       2.962           107           211           318  2026-10-12 10:49:05
+      D:  files=   2      0.10 GB on disk  (    0.76 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.09 GB on disk  (    0.21 GB uncomp)  free= 30644.08 GB
+
+Level 12: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 12 merge-input breakdown -- white: 2 files (0.20 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (0.30 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 12 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (110890201 unique boards, 0.16 GB)
+EndOfLevelMerge: level 12 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (140197524 unique boards, 0.20 GB)
+DoEndOfLevelMerge: level 12 merge-output dedup -- white: 114446507 in -> 110890201 unique (3.11% dup)  |  black: 158165024 in -> 140197524 unique (11.36% dup)
+  12        51087114       383200711       10148       110589180        21523806       251087725       343     19      2       0.50       0.37       2.966      11.814      14.780            58           231           289  2026-10-12 10:49:20
+      D:  files=   2      0.20 GB on disk  (    1.58 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      0.30 GB on disk  (    2.49 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.37 GB on disk  (    0.80 GB uncomp)  free= 30643.78 GB
+
+Level 13: lifetime peak MW seg count so far 5/1024
+DoEndOfLevelMerge: level 13 merge-input breakdown -- white: 2 files (1.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (1.12 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 13 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (575896600 unique boards, 0.74 GB)
+EndOfLevelMerge: level 13 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (632940283 unique boards, 0.80 GB)
+DoEndOfLevelMerge: level 13 merge-output dedup -- white: 628033408 in -> 575896600 unique (8.30% dup)  |  black: 701567605 in -> 632940283 unique (9.78% dup)
+  13       251120997      1932285527       33272       516211036       120764130      1208836883      4542     19      9       2.11       1.53      10.192      70.781      80.974            40           281           322  2026-10-12 10:50:41
+      D:  files=   2      1.06 GB on disk  (    9.82 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      1.05 GB on disk  (    9.99 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      1.53 GB on disk  (    3.16 GB uncomp)  free= 30642.22 GB
+
+Level 14: lifetime peak MW seg count so far 20/1024
+DoEndOfLevelMerge: level 14 merge-input breakdown -- white: 2 files (3.61 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (4.45 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 14 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (2265882380 unique boards, 2.51 GB)
+EndOfLevelMerge: level 14 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (2748945420 unique boards, 2.97 GB)
+DoEndOfLevelMerge: level 14 merge-output dedup -- white: 2578819406 in -> 2265882380 unique (12.13% dup)  |  black: 3196343851 in -> 2748945420 unique (14.00% dup)
+  14      1209093809      9109434811      256926      2699015834       760335457      5014827800      6299     18     39       8.06       5.47      43.895     321.320     365.215            36           265           302  2026-10-12 10:56:46
+      D:  files=   2      4.02 GB on disk  (   42.79 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      4.05 GB on disk  (   43.27 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      5.47 GB on disk  (   11.46 GB uncomp)  free= 30636.71 GB
+
+Level 15: lifetime peak MW seg count so far 75/1024
+DoEndOfLevelMerge: level 15 merge-input breakdown -- white: 4 files (13.78 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 4 files (15.81 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 15 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (9462879401 unique boards, 9.18 GB)
+EndOfLevelMerge: level 15 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (10331630788 unique boards, 9.88 GB)
+DoEndOfLevelMerge: level 15 merge-output dedup -- white: 11093001065 in -> 9462879401 unique (14.70% dup)  |  black: 12541500871 in -> 10331630788 unique (17.62% dup)
+  15      5015621422     38263433516      793622     11678333328      3839991747     19794510189     45268     17    161      29.59      19.06     443.884     739.970    1183.854            88           147           236  2026-10-12 11:16:30
+      D:  files=   4     15.71 GB on disk  (  185.46 GB uncomp)  free=  3705.79 GB
+      E:  files=   4     13.88 GB on disk  (  166.72 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     19.06 GB on disk  (   41.65 GB uncomp)  free= 30617.70 GB
+
+Level 16: lifetime peak MW seg count so far 93/1024
+DoEndOfLevelMerge: level 16 merge-input breakdown -- white: 8 files (44.22 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 8 files (55.86 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 16 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (30655431741 unique boards, 26.19 GB)
+EndOfLevelMerge: level 16 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (35197932505 unique boards, 29.34 GB)
+DoEndOfLevelMerge: level 16 merge-output dedup -- white: 39060873243 in -> 30655431741 unique (21.52% dup)  |  black: 48615700912 in -> 35197932505 unique (27.60% dup)
+  16     19798927547    146439958821     4417358     50191505328     21823209909     65853364246     66792     16    614     100.08      55.52    2006.107    3077.403    5083.510           101           155           256  2026-10-12 12:41:13
+      D:  files=   8     50.52 GB on disk  (  659.46 GB uncomp)  free=  3705.79 GB
+      E:  files=   8     49.56 GB on disk  (  647.02 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     55.52 GB on disk  (  131.84 GB uncomp)  free= 30562.15 GB
+
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (14990168367 unique, 16566032236 -> 16330184604 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (14893743772 unique, 16385616212 -> 16152812139 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (29370933810 unique, 31567394217 -> 30674415861 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (29890159161 unique, 31803343120 -> 31135515810 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (18670629306 unique, 20948812972 -> 20564303809 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (18835822174 unique, 21186213887 -> 20786931572 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (50964675636 unique, 56399292247 -> 54203577854 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (51195186815 unique, 57151400068 -> 54637713010 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0021.rsfzl' (9090858746 unique, 11270705987 -> 10877557180 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0021.rsfzl' (9118819464 unique, 11399690507 -> 11077577517 bytes)
+Level 17: lifetime peak MW seg count so far 115/1024
+DoEndOfLevelMerge: level 17 merge-input breakdown -- white: 9 files (127.69 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 13 files (158.49 GB) + 0 pool readers (0.00 GB, 0 boards)
+Ctrl+C received - requesting graceful shutdown...
+EndOfLevelMerge: level 17 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (17246026811 unique boards, 11.94 GB)
+EndOfLevelMerge: level 17 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (18599887042 unique boards, 13.02 GB)
+DoEndOfLevelMerge: level 17 merge-output dedup -- white: 125519652738 in -> 18599887042 unique (85.18% dup)  |  black: 152421443046 in -> 17246026811 unique (88.69% dup)
+  17     65865350238    485963898130    11985992    174684341807    248512899804     35845913853    272162     15   2038     293.85      24.96    7117.876    1456.134    8574.010           108            22           130  2026-10-12 17:04:07
+      D:  files=  22    148.21 GB on disk  ( 2135.65 GB uncomp)  free=  3561.48 GB
+      E:  files=  20    145.65 GB on disk  ( 2101.62 GB uncomp)  free=  3563.91 GB
+      Y:  files=   2     24.96 GB on disk  (   68.53 GB uncomp)  free= 30537.17 GB
+
+
+--- Completed level history ---
+
+  Lv        BoardsIn       NewBoards         Pass         GpuDups         MrgDups       UniqueOut      Ends  MaxMv    Fls      SlvGB      MrgGB    SlvTm(s)    MrgTm(s)    TotTm(s)       SlvNs/b       MrgNs/b       TotNs/b  DateTime
+  --  --------------  --------------  ----------  --------------  --------------  --------------  --------  -----  -----  ---------  ---------  ----------  ----------  ----------  ------------  ------------  ------------  -------------------
+   0               1               4           0               3               0               1         0      4      1       0.00       0.00       0.375       0.048       0.423     374519900      48408600     422928500  2026-10-12 10:48:58
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   1               1               3           0               0               0               3         0      3      1       0.00       0.00       0.156       0.094       0.250     156361500      93995300     250356800  2026-10-12 10:48:59
+      D:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   2               3              14           0               0               0              14         0      5      1       0.00       0.00       0.152       0.052       0.204      50693466      17297566      67991033  2026-10-12 10:48:59
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   3              14              61           0               1               0              60         0      6      1       0.00       0.00       0.155       0.039       0.194      11090792       2775571      13866364  2026-10-12 10:48:59
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   4              60             332           0              18               0             314         0      9      1       0.00       0.00       0.161       0.036       0.197       2690328        595768       3286096  2026-10-12 10:48:59
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   5             314            1751           0             119               0            1632         0     11      1       0.00       0.00       0.148       0.046       0.195        472758        147561        620319  2026-10-12 10:48:59
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   6            1632           10242           0            1173               0            9069         0     12      1       0.00       0.00       0.157       0.040       0.197         95986         24553        120539  2026-10-12 10:49:00
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   7            9069           58953           0            6989               0           51964         0     14      1       0.00       0.00       0.159       0.056       0.215         17551          6128         23680  2026-10-12 10:49:00
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   8           51979          356023          15           63058               0          292965         0     15      1       0.00       0.00       0.161       0.351       0.512          3098          6761          9859  2026-10-12 10:49:00
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+   9          292981         2095667          16          389408               0         1706259        16     16      1       0.00       0.00       0.175       0.461       0.637           598          1574          2173  2026-10-12 10:49:01
+      D:  files=   2      0.00 GB on disk  (    0.03 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.01 GB uncomp)  free= 30644.17 GB
+
+  10         1706613        12417234         354         3127512               0         9289722         9     17      1       0.02       0.02       0.305       0.552       0.857           178           323           502  2026-10-12 10:49:02
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.02 GB on disk  (    0.14 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.02 GB on disk  (    0.05 GB uncomp)  free= 30644.15 GB
+
+  11         9290625        70099182         903        19022216               0        51076966       281     19      1       0.10       0.09       1.001       1.960       2.962           107           211           318  2026-10-12 10:49:05
+      D:  files=   2      0.10 GB on disk  (    0.76 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.09 GB on disk  (    0.21 GB uncomp)  free= 30644.08 GB
+
+  12        51087114       383200711       10148       110589180        21523806       251087725       343     19      2       0.50       0.37       2.966      11.814      14.780            58           231           289  2026-10-12 10:49:20
+      D:  files=   2      0.20 GB on disk  (    1.58 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      0.30 GB on disk  (    2.49 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.37 GB on disk  (    0.80 GB uncomp)  free= 30643.78 GB
+
+  13       251120997      1932285527       33272       516211036       120764130      1208836883      4542     19      9       2.11       1.53      10.192      70.781      80.974            40           281           322  2026-10-12 10:50:41
+      D:  files=   2      1.06 GB on disk  (    9.82 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      1.05 GB on disk  (    9.99 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      1.53 GB on disk  (    3.16 GB uncomp)  free= 30642.22 GB
+
+  14      1209093809      9109434811      256926      2699015834       760335457      5014827800      6299     18     39       8.06       5.47      43.895     321.320     365.215            36           265           302  2026-10-12 10:56:46
+      D:  files=   2      4.02 GB on disk  (   42.79 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      4.05 GB on disk  (   43.27 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      5.47 GB on disk  (   11.46 GB uncomp)  free= 30636.71 GB
+
+  15      5015621422     38263433516      793622     11678333328      3839991747     19794510189     45268     17    161      29.59      19.06     443.884     739.970    1183.854            88           147           236  2026-10-12 11:16:30
+      D:  files=   4     15.71 GB on disk  (  185.46 GB uncomp)  free=  3705.79 GB
+      E:  files=   4     13.88 GB on disk  (  166.72 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     19.06 GB on disk  (   41.65 GB uncomp)  free= 30617.70 GB
+
+  16     19798927547    146439958821     4417358     50191505328     21823209909     65853364246     66792     16    614     100.08      55.52    2006.107    3077.403    5083.510           101           155           256  2026-10-12 12:41:13
+      D:  files=   8     50.52 GB on disk  (  659.46 GB uncomp)  free=  3705.79 GB
+      E:  files=   8     49.56 GB on disk  (  647.02 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     55.52 GB on disk  (  131.84 GB uncomp)  free= 30562.15 GB
+
+  17     65865350238    485963898130    11985992    174684341807    248512899804     35845913853    272162     15   2038     293.85      24.96    7117.876    1456.134    8574.010           108            22           130  2026-10-12 17:04:07
+      D:  files=  22    148.21 GB on disk  ( 2135.65 GB uncomp)  free=  3561.48 GB
+      E:  files=  20    145.65 GB on disk  ( 2101.62 GB uncomp)  free=  3563.91 GB
+      Y:  files=   2     24.96 GB on disk  (   68.53 GB uncomp)  free= 30537.17 GB
+
+Stats listener stopped.

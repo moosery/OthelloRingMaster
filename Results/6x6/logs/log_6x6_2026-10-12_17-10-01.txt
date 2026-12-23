@@ -1,0 +1,634 @@
+OthelloRingMaster! (Version 1.6.6)
+Ring<->row-major GPU boundary conversion: PASS
+Detected 4 drive(s):
+  D:  NVMe  disk#2  spindles=1  total=3.64 TB  free=3.50 TB  usable=3.30 TB
+       bench: Write: 4066 MB/s  Read: 3564 MB/s  [2026-10-12 10:47:36]
+  E:  NVMe  disk#3  spindles=1  total=3.64 TB  free=3.50 TB  usable=3.30 TB
+       bench: Write: 3619 MB/s  Read: 4728 MB/s  [2026-10-12 10:47:38]
+  F:  HDD   disk#0  spindles=1  total=9.10 TB  free=9.10 TB  usable=8.90 TB
+       bench: Write: 236 MB/s  Read: 240 MB/s  [2026-10-12 10:48:22]
+  Y:  NAS   disk#-1  spindles=0  total=40.75 TB  free=29.95 TB  usable=29.75 TB
+       bench: Write: 159 MB/s  Read: 278 MB/s  [2026-10-12 10:48:52]
+GPU [0]: NVIDIA GeForce RTX 5080  (sm_120)
+  SMs                : 84  x  1536 threads/SM  (warp=32)
+  VRAM               : 16 GB
+  L2 Cache           : 64 MB
+  Async Engines      : 1
+  Host Wait Mode     : blocking-sync  (device flags 0xc)
+  Optimal Batch Size : 65536
+Allocating 51.9 GB of buffers...
+Allocation complete.
+Purging previous run data...
+  Deleting merge-writer dir: D:\OthelloRingMaster\Store\writerDir
+  Deleting merge-writer dir: E:\OthelloRingMaster\Store\writerDir
+  Deleting merge dir: F:\OthelloRingMaster\Store\mergeDir
+  Store dir kept (fresh run or resuming from level 0).
+Purge complete.
+
+Solver configuration:
+  Board size         : 6x6  (levels 0..32)
+  MW (writer) drives : 2
+  Flusher threads    : 4
+  iMerge threads     : 4  (drive-space-low 20 GB)
+  Consolidator thrds : 8  (master: event-driven, size cap 100 GB)
+  Audit interval     : 120 sec
+  GPU threads        : 1
+  Stats port         : 17532
+  Store format       : all files .rsfz (delta+varint compressed)
+  LZ4 drives         : DEFY (varint+LZ4 -> .rsfzl)
+  Ping-pong buf      : 4.0 MB
+  MW buf             : 26.0 GB x 2 threads
+  GPU accum capacity : 239504876 boards
+  Merge-writer dirs:
+    [0] D:\OthelloRingMaster\Store\writerDir
+    [1] E:\OthelloRingMaster\Store\writerDir
+  Merge dirs:
+    [0] F:\OthelloRingMaster\Store\mergeDir
+  Store merge dir    : Y:\OthelloRingMaster\Store\storeMergeDir
+  Store dir          : Y:\OthelloRingMaster\Store\storeDir
+
+CreateSeedFile: wrote level-0 seed under 'Y:\OthelloRingMaster\Store\storeDir' (1 board)
+
+  Lv        BoardsIn       NewBoards         Pass         GpuDups         MrgDups       UniqueOut      Ends  MaxMv    Fls      SlvGB      MrgGB    SlvTm(s)    MrgTm(s)    TotTm(s)       SlvNs/b       MrgNs/b       TotNs/b  DateTime
+  --  --------------  --------------  ----------  --------------  --------------  --------------  --------  -----  -----  ---------  ---------  ----------  ----------  ----------  ------------  ------------  ------------  -------------------
+Stats listener running on port 17532
+GpuFeederJob: no nested-index data for level 0 white, skipping
+Level 0: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 0 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 0 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 0 black -- no files
+EndOfLevelMerge: level 0 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (1 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 0 merge-output dedup -- white: 1 in -> 1 unique (0.00% dup)  |  black: 0 in -> 0 unique (0.00% dup)
+   0               1               4           0               3               0               1         0      4      1       0.00       0.00       0.308       0.041       0.349     308495500      40613400     349108900  2026-10-12 17:10:06
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+GpuFeederJob: no nested-index data for level 1 black, skipping
+Level 1: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 1 merge-input breakdown -- white: 0 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 1 white -- no files
+EndOfLevelMerge: level 1 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (3 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 1 merge-output dedup -- white: 0 in -> 0 unique (0.00% dup)  |  black: 3 in -> 3 unique (0.00% dup)
+   1               1               3           0               0               0               3         0      3      1       0.00       0.00       0.172       0.045       0.217     172103900      44728500     216832400  2026-10-12 17:10:06
+      D:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   1      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+GpuFeederJob: no nested-index data for level 2 white, skipping
+Level 2: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 2 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 2 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (4 unique boards, 0.00 GB)
+EndOfLevelMerge: level 2 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (10 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 2 merge-output dedup -- white: 4 in -> 4 unique (0.00% dup)  |  black: 10 in -> 10 unique (0.00% dup)
+   2               3              14           0               0               0              14         0      5      1       0.00       0.00       0.178       0.041       0.219      59334766      13634100      72968866  2026-10-12 17:10:06
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 3: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 3 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 3 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (29 unique boards, 0.00 GB)
+EndOfLevelMerge: level 3 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (31 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 3 merge-output dedup -- white: 31 in -> 31 unique (0.00% dup)  |  black: 29 in -> 29 unique (0.00% dup)
+   3              14              61           0               1               0              60         0      6      1       0.00       0.00       0.170       0.036       0.206      12156192       2583692      14739885  2026-10-12 17:10:07
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 4: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 4 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 4 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (99 unique boards, 0.00 GB)
+EndOfLevelMerge: level 4 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (215 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 4 merge-output dedup -- white: 99 in -> 99 unique (0.00% dup)  |  black: 215 in -> 215 unique (0.00% dup)
+   4              60             332           0              18               0             314         0      9      1       0.00       0.00       0.158       0.071       0.229       2633600       1184770       3818370  2026-10-12 17:10:07
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 5: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 5 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 5 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (821 unique boards, 0.00 GB)
+EndOfLevelMerge: level 5 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (811 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 5 merge-output dedup -- white: 821 in -> 821 unique (0.00% dup)  |  black: 811 in -> 811 unique (0.00% dup)
+   5             314            1751           0             119               0            1632         0     11      1       0.00       0.00       0.174       0.038       0.212        554618        120208        674827  2026-10-12 17:10:07
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 6: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 6 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 6 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (3405 unique boards, 0.00 GB)
+EndOfLevelMerge: level 6 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (5664 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 6 merge-output dedup -- white: 3405 in -> 3405 unique (0.00% dup)  |  black: 5664 in -> 5664 unique (0.00% dup)
+   6            1632           10242           0            1173               0            9069         0     12      1       0.00       0.00       0.173       0.051       0.224        106093         31193        137286  2026-10-12 17:10:07
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 7: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 7 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 7 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (24434 unique boards, 0.00 GB)
+EndOfLevelMerge: level 7 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (27530 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 7 merge-output dedup -- white: 24434 in -> 24434 unique (0.00% dup)  |  black: 27530 in -> 27530 unique (0.00% dup)
+   7            9069           58953           0            6989               0           51964         0     14      1       0.00       0.00       0.164       0.046       0.210         18106          5099         23205  2026-10-12 17:10:07
+      D:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 8: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 8 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 8 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (121403 unique boards, 0.00 GB)
+EndOfLevelMerge: level 8 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (171562 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 8 merge-output dedup -- white: 121403 in -> 121403 unique (0.00% dup)  |  black: 171562 in -> 171562 unique (0.00% dup)
+   8           51979          356023          15           63058               0          292965         0     15      1       0.00       0.00       0.163       0.055       0.219          3145          1064          4209  2026-10-12 17:10:08
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.00 GB uncomp)  free= 30644.17 GB
+
+Level 9: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 9 merge-input breakdown -- white: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.00 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 9 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (789314 unique boards, 0.00 GB)
+EndOfLevelMerge: level 9 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (916945 unique boards, 0.00 GB)
+DoEndOfLevelMerge: level 9 merge-output dedup -- white: 789314 in -> 789314 unique (0.00% dup)  |  black: 916945 in -> 916945 unique (0.00% dup)
+   9          292981         2095667          16          389408               0         1706259        16     16      1       0.00       0.00       0.180       0.141       0.320           613           479          1093  2026-10-12 17:10:08
+      D:  files=   2      0.00 GB on disk  (    0.03 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.00 GB on disk  (    0.01 GB uncomp)  free= 30644.17 GB
+
+Level 10: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 10 merge-input breakdown -- white: 1 files (0.01 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.01 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 10 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (4012518 unique boards, 0.01 GB)
+EndOfLevelMerge: level 10 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (5277204 unique boards, 0.01 GB)
+DoEndOfLevelMerge: level 10 merge-output dedup -- white: 4012518 in -> 4012518 unique (0.00% dup)  |  black: 5277204 in -> 5277204 unique (0.00% dup)
+  10         1706613        12417234         354         3127512               0         9289722         9     17      1       0.02       0.02       0.297       0.457       0.754           174           267           441  2026-10-12 17:10:09
+      D:  files=   0      0.00 GB  free=  3705.79 GB
+      E:  files=   2      0.02 GB on disk  (    0.14 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.02 GB on disk  (    0.05 GB uncomp)  free= 30644.16 GB
+
+Level 11: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 11 merge-input breakdown -- white: 1 files (0.05 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 1 files (0.05 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 11 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (23977178 unique boards, 0.04 GB)
+EndOfLevelMerge: level 11 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (27099788 unique boards, 0.05 GB)
+DoEndOfLevelMerge: level 11 merge-output dedup -- white: 23977178 in -> 23977178 unique (0.00% dup)  |  black: 27099788 in -> 27099788 unique (0.00% dup)
+  11         9290625        70099182         903        19022216               0        51076966       281     19      1       0.10       0.09       1.017       2.076       3.093           109           223           332  2026-10-12 17:10:12
+      D:  files=   2      0.10 GB on disk  (    0.76 GB uncomp)  free=  3705.79 GB
+      E:  files=   0      0.00 GB  free=  3705.79 GB
+      Y:  files=   2      0.09 GB on disk  (    0.21 GB uncomp)  free= 30644.09 GB
+
+Level 12: lifetime peak MW seg count so far 1/1024
+DoEndOfLevelMerge: level 12 merge-input breakdown -- white: 2 files (0.20 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (0.30 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 12 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (110890201 unique boards, 0.16 GB)
+EndOfLevelMerge: level 12 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (140197524 unique boards, 0.20 GB)
+DoEndOfLevelMerge: level 12 merge-output dedup -- white: 114446507 in -> 110890201 unique (3.11% dup)  |  black: 158165024 in -> 140197524 unique (11.36% dup)
+  12        51087114       383200711       10148       110589180        21523806       251087725       343     19      2       0.50       0.37       3.060      13.366      16.426            59           261           321  2026-10-12 17:10:28
+      D:  files=   2      0.20 GB on disk  (    1.58 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      0.30 GB on disk  (    2.49 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      0.37 GB on disk  (    0.80 GB uncomp)  free= 30643.79 GB
+
+Level 13: lifetime peak MW seg count so far 5/1024
+DoEndOfLevelMerge: level 13 merge-input breakdown -- white: 2 files (1.00 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (1.12 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 13 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (575896600 unique boards, 0.74 GB)
+EndOfLevelMerge: level 13 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (632940283 unique boards, 0.80 GB)
+DoEndOfLevelMerge: level 13 merge-output dedup -- white: 628033408 in -> 575896600 unique (8.30% dup)  |  black: 701567605 in -> 632940283 unique (9.78% dup)
+  13       251120997      1932285527       33272       516211036       120764130      1208836883      4542     19      9       2.11       1.53      11.257      70.689      81.946            44           281           326  2026-10-12 17:11:50
+      D:  files=   2      1.06 GB on disk  (    9.82 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      1.05 GB on disk  (    9.99 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      1.53 GB on disk  (    3.16 GB uncomp)  free= 30642.27 GB
+
+Level 14: lifetime peak MW seg count so far 20/1024
+DoEndOfLevelMerge: level 14 merge-input breakdown -- white: 2 files (3.61 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 2 files (4.45 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 14 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (2265882380 unique boards, 2.51 GB)
+EndOfLevelMerge: level 14 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (2748945420 unique boards, 2.97 GB)
+DoEndOfLevelMerge: level 14 merge-output dedup -- white: 2578819406 in -> 2265882380 unique (12.13% dup)  |  black: 3196343851 in -> 2748945420 unique (14.00% dup)
+  14      1209093809      9109434811      256926      2699015834       760335457      5014827800      6299     18     39       8.06       5.47      42.993     311.835     354.828            35           257           293  2026-10-12 17:17:45
+      D:  files=   2      4.02 GB on disk  (   42.79 GB uncomp)  free=  3705.79 GB
+      E:  files=   2      4.05 GB on disk  (   43.27 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2      5.47 GB on disk  (   11.46 GB uncomp)  free= 30636.77 GB
+
+Level 15: lifetime peak MW seg count so far 77/1024
+DoEndOfLevelMerge: level 15 merge-input breakdown -- white: 4 files (13.75 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 4 files (15.75 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 15 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (9462879401 unique boards, 9.18 GB)
+EndOfLevelMerge: level 15 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (10331630788 unique boards, 9.88 GB)
+DoEndOfLevelMerge: level 15 merge-output dedup -- white: 11076524505 in -> 9462879401 unique (14.57% dup)  |  black: 12512372393 in -> 10331630788 unique (17.43% dup)
+  15      5015621422     38263433516      793622     11678333328      3794386709     19794510189     45268     17    161      29.50      19.06     458.122     725.887    1184.009            91           144           236  2026-10-12 17:37:29
+      D:  files=   4     14.63 GB on disk  (  173.64 GB uncomp)  free=  3705.79 GB
+      E:  files=   4     14.87 GB on disk  (  177.87 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     19.06 GB on disk  (   41.65 GB uncomp)  free= 30617.75 GB
+
+Level 16: lifetime peak MW seg count so far 95/1024
+DoEndOfLevelMerge: level 16 merge-input breakdown -- white: 8 files (44.28 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 8 files (55.81 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 16 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (30655431741 unique boards, 26.19 GB)
+EndOfLevelMerge: level 16 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (35197932505 unique boards, 29.34 GB)
+DoEndOfLevelMerge: level 16 merge-output dedup -- white: 39093963929 in -> 30655431741 unique (21.59% dup)  |  black: 48583794784 in -> 35197932505 unique (27.55% dup)
+  16     19798927547    146439958821     4417358     50191505328     21824394467     65853364246     66792     16    614     100.09      55.52    2117.845    2905.896    5023.741           106           146           253  2026-10-12 19:01:13
+      D:  files=   8     50.27 GB on disk  (  655.74 GB uncomp)  free=  3705.79 GB
+      E:  files=   8     49.81 GB on disk  (  650.76 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2     55.52 GB on disk  (  131.84 GB uncomp)  free= 30562.11 GB
+
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (15082196666 unique, 16637242416 -> 16390149355 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (15039978616 unique, 16609731333 -> 16373767489 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (30212217344 unique, 32328293713 -> 31610422877 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (30370551707 unique, 32475339170 -> 31694320648 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (18899116627 unique, 21281564012 -> 20867513721 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (18880690302 unique, 21238637748 -> 20838238568 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0021.rsfzl' (8009745979 unique, 9966574169 -> 9565861301 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0021.rsfzl' (8536798178 unique, 10595006728 -> 10274112140 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (52226486811 unique, 58320973128 -> 55762647214 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (52157318693 unique, 58555739223 -> 55855815376 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (37956744244 unique, 44131041730 -> 40675206906 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (38126712592 unique, 44343498208 -> 40931013001 bytes)
+Level 17: lifetime peak MW seg count so far 117/1024
+DoEndOfLevelMerge: level 17 merge-input breakdown -- white: 8 files (127.77 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 8 files (150.86 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 17 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (97353843563 unique boards, 74.09 GB)
+EndOfLevelMerge: level 17 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (106187606830 unique boards, 79.59 GB)
+DoEndOfLevelMerge: level 17 merge-output dedup -- white: 125591885187 in -> 97353843563 unique (22.48% dup)  |  black: 146198702571 in -> 106187606830 unique (27.37% dup)
+  17     65865350238    485963898130    11985992    174684341807     80323128132    203541450393    272162     15   2038     293.20     153.67    7641.189    8036.463   15677.651           116           122           238  2026-10-12 23:22:30
+      D:  files=  20    148.34 GB on disk  ( 2141.26 GB uncomp)  free=  3705.79 GB
+      E:  files=  20    144.86 GB on disk  ( 2088.65 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2    153.67 GB on disk  (  395.91 GB uncomp)  free= 30408.44 GB
+
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (23244424689 unique, 22636286561 -> 22500049073 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (23791258502 unique, 23093119932 -> 22969860860 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (27499177702 unique, 27177956384 -> 25848972503 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (27199088682 unique, 26718204163 -> 25383529866 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (31172835883 unique, 30706118373 -> 30488128372 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (30566070922 unique, 30219481255 -> 29963671722 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (51149527892 unique, 49562750094 -> 48320450889 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (51639508313 unique, 50335296557 -> 49049374945 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (36900828109 unique, 36909678046 -> 36641898619 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (37463757534 unique, 37432366368 -> 37110919612 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (74166774166 unique, 73663248543 -> 71103511365 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (74083642781 unique, 74192715048 -> 71269677351 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (40909534589 unique, 41159113788 -> 40816312604 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (41478945897 unique, 41557495951 -> 41242778366 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0027.rsfzl' (40292950689 unique, 41155952069 -> 39569588454 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0030.rsfzl' (44593866778 unique, 45029399583 -> 44635918608 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0030.rsfzl' (45048514530 unique, 45445212022 -> 45054550719 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (37400128709 unique, 40582602492 -> 38585484493 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0027.rsfzl' (100366644196 unique, 99128646346 -> 96599734952 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0036.rsfzl' (47932337317 unique, 49031769677 -> 48327445817 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0036.rsfzl' (48492390587 unique, 49517907916 -> 48826575466 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (29688006526 unique, 33755652144 -> 32383023770 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (55386063094 unique, 61020167987 -> 58206171841 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (32131364633 unique, 35073373764 -> 34745022823 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (123262319728 unique, 124196806250 -> 119538284628 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0042.rsfzl' (68638311778 unique, 70289219457 -> 67477058052 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0042.rsfzl' (69978407903 unique, 72055411932 -> 68942916726 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0050.rsfzl' (35672620110 unique, 38967556526 -> 38184098085 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (102238529512 unique, 99057777894 -> 98349514827 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0050.rsfzl' (58859727716 unique, 62561498445 -> 61544463618 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0056.rsfzl' (38690033568 unique, 42158857168 -> 41218497453 bytes)
+Checkpoint: pausing level 18 (white sub-pass, 66408022016 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0018_6x6_checkpoint'
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0051.rsfzl' (92938753806 unique, 96673746791 -> 91006069743 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0051.rsfzl' (91770569150 unique, 94912736706 -> 89588558135 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0057.rsfzl' (39140244196 unique, 40366393569 -> 39006954534 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0057.rsfzl' (39363369285 unique, 41341582192 -> 39496546811 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0062.rsfzl' (40580207551 unique, 43837790378 -> 43025790636 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0062.rsfzl' (60092174057 unique, 63360416033 -> 62731833287 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0056.rsfzl' (105225172566 unique, 102201520539 -> 101391843640 bytes)
+Level 18: lifetime peak MW seg count so far 142/1024
+DoEndOfLevelMerge: level 18 merge-input breakdown -- white: 13 files (314.47 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 17 files (379.92 GB) + 0 pool readers (0.00 GB, 0 boards)
+EndOfLevelMerge: level 18 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (250636039267 unique boards, 171.04 GB)
+EndOfLevelMerge: level 18 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (275377476340 unique boards, 184.57 GB)
+DoEndOfLevelMerge: level 18 merge-output dedup -- white: 338768445609 in -> 250636039267 unique (26.02% dup)  |  black: 403275832364 in -> 275377476340 unique (31.71% dup)
+  18    203588977333   1445934308388    47526940    570951515008    264913932538    526013515607    388904     14   6064     746.49     355.62   21867.373   22314.237   44181.611           107           109           217  2026-10-13 11:38:51
+      D:  files=  54    372.96 GB on disk  ( 5893.65 GB uncomp)  free=  3705.79 GB
+      E:  files=  52    373.54 GB on disk  ( 5892.09 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2    355.62 GB on disk  ( 1006.26 GB uncomp)  free= 30052.80 GB
+
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (26387524293 unique, 23552602495 -> 22099866064 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (26471033010 unique, 23592623221 -> 22226033990 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (32201343893 unique, 27700792229 -> 27623158562 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (31969681523 unique, 27575393976 -> 27497302630 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (44327636017 unique, 38695348175 -> 38622046077 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (43934967458 unique, 38447750669 -> 38370139195 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (49302638798 unique, 44221581221 -> 42286784792 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (49210624707 unique, 44121206182 -> 42264679804 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (53513281140 unique, 47225025033 -> 47043925769 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (53013306736 unique, 46669177980 -> 46497524802 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (74062392848 unique, 65398280987 -> 63692145488 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (62072211722 unique, 54986123953 -> 54848935488 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (75584644711 unique, 66031904362 -> 64743882472 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (61297797563 unique, 54166749566 -> 53989280414 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0027.rsfzl' (37106054158 unique, 33699925032 -> 32618473941 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0027.rsfzl' (37533001846 unique, 34564082854 -> 33010986295 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0030.rsfzl' (69350520754 unique, 61809960606 -> 61582065070 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0030.rsfzl' (70894058968 unique, 63244280778 -> 62936346296 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0038.rsfzl' (11461941334 unique, 11121644523 -> 11091443980 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (36913285885 unique, 35638171241 -> 33830968218 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (39382106727 unique, 36184791962 -> 35250637744 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0044.rsfzl' (6061781517 unique, 5273978636 -> 5274397552 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (120961139123 unique, 107428286611 -> 104600653320 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (123243550513 unique, 109283557904 -> 106677036324 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0036.rsfzl' (77042647741 unique, 69370507962 -> 69048320123 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0042.rsfzl' (83362508530 unique, 75586322322 -> 74949641687 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0048.rsfzl' (84306258838 unique, 75927731184 -> 75470821987 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0051.rsfzl' (44596398992 unique, 40619565247 -> 39457430128 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0056.rsfzl' (7422842563 unique, 6918298415 -> 6903069832 bytes)
+Checkpoint: pausing level 19 (black sub-pass, 192301629440 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0019_6x6_checkpoint'
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0048.rsfzl' (86757631092 unique, 78058797106 -> 77919647053 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0051.rsfzl' (43306424160 unique, 40103644054 -> 38407702752 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0062.rsfzl' (7519780326 unique, 7305771788 -> 7279191328 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (169603103468 unique, 151960014497 -> 147696503578 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0057.rsfzl' (71516325288 unique, 66465126628 -> 64095912842 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0054.rsfzl' (88809046954 unique, 79902555691 -> 79656235652 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0068.rsfzl' (7784399683 unique, 7542018944 -> 7512841256 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (174971854244 unique, 155966228829 -> 151894016422 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0065.rsfzl' (28724580304 unique, 27793220754 -> 27369492522 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0059.rsfzl' (70277800927 unique, 65013123603 -> 63069814041 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0062.rsfzl' (93633793544 unique, 84839962847 -> 84379877925 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0066.rsfzl' (42484870778 unique, 41402328770 -> 40304763453 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0074.rsfzl' (6758954723 unique, 6731381962 -> 6693118680 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0065.rsfzl' (98210523864 unique, 89622611955 -> 88793180193 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0080.rsfzl' (6526631863 unique, 6563015652 -> 6510781607 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0069.rsfzl' (109928160594 unique, 104979366329 -> 100246519542 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0077.rsfzl' (41061543383 unique, 41993223382 -> 40350693373 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0072.rsfzl' (102885124712 unique, 94486019624 -> 93419672841 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0078.rsfzl' (40962725294 unique, 42036960625 -> 40498871304 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0071.rsfzl' (121003187439 unique, 117104578302 -> 110779051206 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0086.rsfzl' (6162956347 unique, 6495597597 -> 6383765785 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0077.rsfzl' (105977934078 unique, 97728936975 -> 96494917790 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0089.rsfzl' (38979636101 unique, 41372152046 -> 39828283715 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0092.rsfzl' (21865646334 unique, 19609419632 -> 19575442101 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0092.rsfzl' (15009559526 unique, 15693456618 -> 15626636316 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0083.rsfzl' (65960411302 unique, 68101566557 -> 65362580712 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0084.rsfzl' (110099399539 unique, 101928293472 -> 100620673175 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0095.rsfzl' (40791783122 unique, 41442313614 -> 41398220931 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0083.rsfzl' (158373091336 unique, 154703258549 -> 147008316993 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0089.rsfzl' (126787886728 unique, 117606644986 -> 115074979407 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0101.rsfzl' (44089630409 unique, 44650169268 -> 44282291616 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0103.rsfzl' (6467853669 unique, 5997045905 -> 5866628120 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0098.rsfzl' (47699053290 unique, 43980928791 -> 42353964561 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0098.rsfzl' (53425400815 unique, 49249185203 -> 47424254429 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0095.rsfzl' (81381677962 unique, 82633239845 -> 80873903994 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0107.rsfzl' (48699977702 unique, 48957274740 -> 48422130371 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0104.rsfzl' (75387272397 unique, 69400410155 -> 67063837903 bytes)
+Checkpoint: pausing level 19 (white sub-pass, 93099130880 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0019_6x6_checkpoint'
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0115.rsfzl' (3863605361 unique, 3574347997 -> 3559655593 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0107.rsfzl' (88514746632 unique, 88601137822 -> 87192779845 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0113.rsfzl' (51908658718 unique, 51874487878 -> 51236735441 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0110.rsfzl' (82296690299 unique, 74439732572 -> 72825430033 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0104.rsfzl' (136908425838 unique, 128482710696 -> 124978768072 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0119.rsfzl' (29477907578 unique, 27725636246 -> 27535856670 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0118.rsfzl' (55692896129 unique, 55150007314 -> 54706596201 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0112.rsfzl' (101914638531 unique, 93886601228 -> 90783918125 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0127.rsfzl' (5407112353 unique, 5116180462 -> 5095323071 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0118.rsfzl' (93635363066 unique, 92787625268 -> 91818427017 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0125.rsfzl' (43474564799 unique, 42576758605 -> 40757211477 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0124.rsfzl' (59750717426 unique, 58959598914 -> 58535048373 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0119.rsfzl' (109147673676 unique, 99591735381 -> 96942508686 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0124.rsfzl' (57813827453 unique, 55922529395 -> 53868845130 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0130.rsfzl' (61807082016 unique, 60718114728 -> 60352069784 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0130.rsfzl' (98780287788 unique, 97843528046 -> 96463392934 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0139.rsfzl' (4601954458 unique, 4340911670 -> 4328831250 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0137.rsfzl' (47806900790 unique, 44789771148 -> 43373495749 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0136.rsfzl' (64219006330 unique, 62998010897 -> 62511321465 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0145.rsfzl' (5316961005 unique, 5215604340 -> 5199293839 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0131.rsfzl' (132493642512 unique, 120396841094 -> 117882079285 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0136.rsfzl' (88580922088 unique, 83393869093 -> 81944517349 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0131.rsfzl' (163504346941 unique, 151903951372 -> 146323384022 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0150.rsfzl' (5225254142 unique, 5061903463 -> 5052583744 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0142.rsfzl' (74688724410 unique, 72170253769 -> 69074828601 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0145.rsfzl' (44582451951 unique, 43127778958 -> 42065874826 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0142.rsfzl' (103653279356 unique, 102563509793 -> 100923144499 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0148.rsfzl' (70157529631 unique, 69411435256 -> 68116663408 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0162.rsfzl' (4463214259 unique, 4715771331 -> 4699185876 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0157.rsfzl' (40106368162 unique, 41653009991 -> 39804094215 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0162.rsfzl' (5124746907 unique, 5266854482 -> 5201710462 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0151.rsfzl' (103584268779 unique, 97568282789 -> 95722586256 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0157.rsfzl' (41806415360 unique, 41822028713 -> 40801478264 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0154.rsfzl' (108098891321 unique, 107430818468 -> 104954728613 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0154.rsfzl' (72404635770 unique, 71197367204 -> 70321040111 bytes)
+WARNING DriveSpaceAuditor: D: ledger says 2928.68 GB free, real is 2846.69 GB -- correcting down (external consumption or ledger drift)
+WARNING DriveSpaceAuditor: E: ledger says 2941.68 GB free, real is 2915.68 GB -- correcting down (external consumption or ledger drift)
+Level 19: lifetime peak MW seg count so far 166/1024
+DoEndOfLevelMerge: level 19 merge-input breakdown -- white: 11 files (695.63 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 17 files (844.39 GB) + 0 pool readers (0.00 GB, 0 boards)
+DriveSpaceAuditor: E: ledger says 2915.68 GB free, real is 2941.68 GB -- correcting up (persisted across 2 passes)
+EndOfLevelMerge: level 19 white -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (593352704110 unique boards, 368.13 GB)
+EndOfLevelMerge: level 19 black -> nested index under 'Y:\OthelloRingMaster\Store\storeDir'  (641553653828 unique boards, 392.03 GB)
+DoEndOfLevelMerge: level 19 merge-output dedup -- white: 818097051106 in -> 593352704110 unique (27.47% dup)  |  black: 979497007841 in -> 641553653828 unique (34.50% dup)
+  19    526124479461   3666412255686   110963854   1520769116347    690190738628   1234906357938    939625     13  15376    1661.80     760.16   54104.118   55655.774  109759.893           102           105           208  2026-10-14 18:08:08
+      D:  files= 116    833.32 GB on disk  (14375.46 GB uncomp)  free=  3623.79 GB
+      E:  files= 114    828.48 GB on disk  (14310.72 GB uncomp)  free=  3705.79 GB
+      Y:  files=   2    760.16 GB on disk  ( 2338.86 GB uncomp)  free= 29292.62 GB
+
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (37709854621 unique, 29730635375 -> 29669350223 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0006.rsfzl' (38078058592 unique, 30065365252 -> 29997365806 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (25065134353 unique, 20889015424 -> 19325286947 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0007.rsfzl' (25497713485 unique, 21011121169 -> 19681254284 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (53851514400 unique, 42931181679 -> 42898709478 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0012.rsfzl' (53294137945 unique, 42514344225 -> 42483612561 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (48350400807 unique, 40062217610 -> 38047897051 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0013.rsfzl' (48210670470 unique, 39728917609 -> 37903017570 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (67003738570 unique, 54209528007 -> 54095173702 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0018.rsfzl' (66266039779 unique, 53646379932 -> 53529586068 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (71320883953 unique, 59577969469 -> 56790168072 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0019.rsfzl' (71963328865 unique, 60074455908 -> 57299143601 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (78609762719 unique, 63583338201 -> 63520245179 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0024.rsfzl' (77799182429 unique, 63004724890 -> 62914580384 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0025.rsfzl' (99045165942 unique, 80253847566 -> 78775809263 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0030.rsfzl' (88619113712 unique, 71936487196 -> 71833386939 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0027.rsfzl' (99810305925 unique, 81000367917 -> 79422311637 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0038.rsfzl' (16881657018 unique, 14168656760 -> 14144161781 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (42029108732 unique, 36302792529 -> 34372618388 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0032.rsfzl' (87868780275 unique, 71383329540 -> 71305149987 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0033.rsfzl' (42041163610 unique, 36351393750 -> 34410636664 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0044.rsfzl' (16577249590 unique, 14243500099 -> 14218467335 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0038.rsfzl' (99498442708 unique, 81168529768 -> 80975906718 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (125280834417 unique, 102653748257 -> 100500148124 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0050.rsfzl' (15504958664 unique, 13733322446 -> 13668408462 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (68177950941 unique, 57625225304 -> 56393418591 bytes)
+Checkpoint: pausing level 20 (black sub-pass, 229608062976 records consumed) to checkpoint...
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0056.rsfzl' (9101331891 unique, 7992429137 -> 7988394364 bytes)
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0045.rsfzl' (68183305204 unique, 57852512918 -> 56428374759 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0056.rsfzl' (21595859851 unique, 19099652677 -> 19013353644 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0039.rsfzl' (125992871930 unique, 103274787635 -> 101085085038 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0042.rsfzl' (109607802178 unique, 90032674349 -> 89673038517 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0053.rsfzl' (91377415036 unique, 79734338958 -> 75968640684 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0062.rsfzl' (11653371559 unique, 10009514780 -> 9998357063 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0048.rsfzl' (120470809527 unique, 99532960737 -> 99110682982 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0051.rsfzl' (150512020473 unique, 123727324760 -> 122001975475 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0068.rsfzl' (5165015347 unique, 4065391629 -> 4064913788 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0059.rsfzl' (83721733550 unique, 69617097150 -> 69169946086 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0066.rsfzl' (54687610543 unique, 44383071989 -> 43342187682 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0074.rsfzl' (6216188391 unique, 5013626282 -> 5012631347 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0074.rsfzl' (9172814540 unique, 7317737050 -> 7316617199 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0060.rsfzl' (131775617630 unique, 109817081924 -> 109206365364 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0065.rsfzl' (133243054669 unique, 110561089702 -> 110055878170 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0059.rsfzl' (148271818707 unique, 120515176073 -> 119712318382 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0071.rsfzl' (51495162926 unique, 43396199162 -> 41384283490 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0063.rsfzl' (127687399184 unique, 105654573554 -> 104637226187 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0080.rsfzl' (13299949510 unique, 10989683238 -> 10963339220 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0080.rsfzl' (16181575803 unique, 13155725517 -> 13140103872 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0077.rsfzl' (49112822414 unique, 41097181594 -> 40295136539 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0071.rsfzl' (153263093498 unique, 127123504804 -> 124433039739 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0077.rsfzl' (81891458883 unique, 68646131834 -> 66404345365 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0086.rsfzl' (19777701908 unique, 16608390627 -> 16574891082 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0086.rsfzl' (22535719601 unique, 18712806429 -> 18672873131 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0091.rsfzl' (25857461974 unique, 22082908851 -> 22036178195 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0083.rsfzl' (77872880393 unique, 66479852580 -> 64338922674 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0092.rsfzl' (28677646146 unique, 24211986108 -> 24139502453 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0092.rsfzl' (44606194454 unique, 40153411587 -> 38559864609 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0097.rsfzl' (34361597319 unique, 29123218783 -> 28950047884 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0083.rsfzl' (156831749738 unique, 131011818134 -> 128981105005 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0097.rsfzl' (31883518354 unique, 27257774804 -> 27126749024 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0089.rsfzl' (109718280276 unique, 93053087533 -> 90101974905 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0098.rsfzl' (47497575250 unique, 41111374527 -> 39890188837 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0103.rsfzl' (38694189243 unique, 33038834344 -> 32923956637 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0103.rsfzl' (41340195862 unique, 35139906541 -> 34975889643 bytes)
+Checkpoint: pausing level 20 (black sub-pass, 424127489476 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0098.rsfzl' (134609687847 unique, 116863969064 -> 112261377123 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0104.rsfzl' (45746814246 unique, 39639699637 -> 38459763231 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0110.rsfzl' (32768490670 unique, 28236044274 -> 27811993482 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0109.rsfzl' (45411417687 unique, 38591676087 -> 38478087685 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0109.rsfzl' (45268792972 unique, 38933099757 -> 38709344489 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0115.rsfzl' (51733663405 unique, 44159629934 -> 43965204042 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0104.rsfzl' (167684956670 unique, 143152978018 -> 138710106102 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0110.rsfzl' (72389281743 unique, 65217131551 -> 61507258036 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0116.rsfzl' (61875164425 unique, 54521089255 -> 52839051682 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0115.rsfzl' (51167928306 unique, 44075382738 -> 43812486416 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0121.rsfzl' (57023347708 unique, 49031613453 -> 48723630322 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0121.rsfzl' (56236650576 unique, 48620754346 -> 48377218413 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0118.rsfzl' (101892191754 unique, 88465387850 -> 86858780514 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0122.rsfzl' (89814857876 unique, 80191562266 -> 77802264673 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0127.rsfzl' (62222653300 unique, 53646695335 -> 53443996972 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0124.rsfzl' (43994534560 unique, 41244384406 -> 39938208618 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0130.rsfzl' (44224233650 unique, 41826970079 -> 39892305936 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0127.rsfzl' (61156509500 unique, 53111220880 -> 52851757365 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0133.rsfzl' (65396439581 unique, 57083919993 -> 56520515114 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0141.rsfzl' (7828334658 unique, 6880464010 -> 6868586775 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0133.rsfzl' (66620867714 unique, 57803549355 -> 57342860885 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0136.rsfzl' (45997908529 unique, 41510946955 -> 39862578651 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0142.rsfzl' (46544106233 unique, 41677680122 -> 40580597326 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0147.rsfzl' (6927464902 unique, 6169174640 -> 6148840248 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0139.rsfzl' (70038460517 unique, 61210673882 -> 60630968448 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0153.rsfzl' (7137434427 unique, 6555441991 -> 6531403399 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0136.rsfzl' (145372267514 unique, 131600267508 -> 126770998968 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0130.rsfzl' (155133519387 unique, 140996502657 -> 134390989527 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0145.rsfzl' (75403511827 unique, 66297698503 -> 65132248733 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0142.rsfzl' (76868104152 unique, 67302116610 -> 66355612488 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0148.rsfzl' (74564498410 unique, 68123514125 -> 65449436274 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0151.rsfzl' (45359105463 unique, 41939231158 -> 40762309894 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0159.rsfzl' (8987145869 unique, 8330092205 -> 8219544335 bytes)
+Checkpoint: pausing level 20 (black sub-pass, 611299943876 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0150.rsfzl' (78780223949 unique, 69650194562 -> 68444064058 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0156.rsfzl' (84843426136 unique, 75390656628 -> 73619230621 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0157.rsfzl' (43831879526 unique, 40804947167 -> 39726846349 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0162.rsfzl' (29472443499 unique, 28267325533 -> 27671472688 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0171.rsfzl' (6253014192 unique, 6108566617 -> 6032023626 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0171.rsfzl' (6441202502 unique, 6282023332 -> 6203917257 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0163.rsfzl' (86164294345 unique, 76678004915 -> 75147552406 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0168.rsfzl' (57086339217 unique, 56144726941 -> 53784207340 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0156.rsfzl' (130185562433 unique, 119594668840 -> 113779874535 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0168.rsfzl' (72198760203 unique, 67799545528 -> 66528271333 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0163.rsfzl' (88972526737 unique, 78217676612 -> 77496519982 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0176.rsfzl' (19267593352 unique, 19061637954 -> 18300774448 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0162.rsfzl' (102507026176 unique, 93733007132 -> 91495510926 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0174.rsfzl' (73582029915 unique, 71352250900 -> 69434398868 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0182.rsfzl' (4026792772 unique, 3291494911 -> 3269768653 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0186.rsfzl' (4714879428 unique, 3909765987 -> 3852512916 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0177.rsfzl' (108336017634 unique, 94558500382 -> 93708152602 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0175.rsfzl' (107428910056 unique, 93616401994 -> 92813732949 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0183.rsfzl' (53217165778 unique, 43813523338 -> 42605941835 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0192.rsfzl' (9782707369 unique, 8260541812 -> 8052891061 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0194.rsfzl' (7628995993 unique, 6469727327 -> 6367329588 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0186.rsfzl' (78769401529 unique, 74132770380 -> 73616769629 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0183.rsfzl' (52243786189 unique, 43139749010 -> 42185036605 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0198.rsfzl' (13832945578 unique, 11726132171 -> 11396580735 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0195.rsfzl' (49301363504 unique, 41653123112 -> 40636303698 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0189.rsfzl' (174608639946 unique, 150576286016 -> 147125305670 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0197.rsfzl' (83517000769 unique, 69371958263 -> 67489999289 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0189.rsfzl' (139114356021 unique, 120901825251 -> 119584587975 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0204.rsfzl' (17352971400 unique, 14585924118 -> 14292414187 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0198.rsfzl' (87229055793 unique, 81517202697 -> 80553464554 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0178.rsfzl' (184292172436 unique, 176324556707 -> 166174059415 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0209.rsfzl' (21117582447 unique, 17588362766 -> 17455121071 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0203.rsfzl' (81669974424 unique, 69668670807 -> 67342162246 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0212.rsfzl' (6656591514 unique, 5595829997 -> 5593298524 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0204.rsfzl' (90484579367 unique, 83736729803 -> 83193894310 bytes)
+Checkpoint: pausing level 20 (white sub-pass, 173980091676 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0209.rsfzl' (48831610644 unique, 41499077749 -> 40560399807 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0215.rsfzl' (23490953613 unique, 19497599846 -> 19491176300 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0203.rsfzl' (115166174236 unique, 96466699874 -> 93583380812 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0210.rsfzl' (48802690473 unique, 41936379615 -> 40902855930 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0221.rsfzl' (27971627300 unique, 23360555579 -> 23342902014 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0216.rsfzl' (98930547676 unique, 82491402489 -> 81945140042 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0224.rsfzl' (7789090437 unique, 6717551073 -> 6712994951 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0227.rsfzl' (32676827113 unique, 27670604229 -> 27358072268 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0215.rsfzl' (98448936011 unique, 90608433423 -> 89862339589 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0222.rsfzl' (78925821690 unique, 68694206165 -> 66958852970 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0216.rsfzl' (78351599573 unique, 68304902889 -> 65939970227 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0233.rsfzl' (34112004031 unique, 28687512866 -> 28514508770 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0235.rsfzl' (2966850790 unique, 2448332066 -> 2425870051 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0228.rsfzl' (129619484615 unique, 109422689356 -> 107442377455 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0230.rsfzl' (50637063778 unique, 43231834146 -> 41502063356 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0227.rsfzl' (106559460101 unique, 97411592528 -> 96783841429 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0239.rsfzl' (35806799360 unique, 30143317303 -> 29875324085 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0221.rsfzl' (144798394445 unique, 121005845499 -> 119372542976 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0234.rsfzl' (114766216978 unique, 96557655105 -> 95843235010 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0242.rsfzl' (51778775537 unique, 45476017426 -> 43364669360 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0245.rsfzl' (38887289947 unique, 32676473115 -> 32462051702 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0242.rsfzl' (51857783118 unique, 44667820142 -> 43600341533 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0247.rsfzl' (6205641345 unique, 5322890440 -> 5315519635 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0236.rsfzl' (144876019838 unique, 122477637472 -> 120190247945 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0239.rsfzl' (110099411882 unique, 100244277635 -> 99663532568 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0251.rsfzl' (43091176890 unique, 36214177704 -> 36106071426 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0248.rsfzl' (82265933457 unique, 72126471748 -> 69627886755 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0254.rsfzl' (47586606629 unique, 43047963152 -> 41286858813 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0259.rsfzl' (6505687217 unique, 5740423077 -> 5733380643 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0257.rsfzl' (47262258913 unique, 39993899013 -> 39873676392 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0248.rsfzl' (179450244251 unique, 153507966251 -> 149405823956 bytes)
+Checkpoint: pausing level 20 (white sub-pass, 374566978844 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0263.rsfzl' (51476194626 unique, 43636178343 -> 43551912746 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0251.rsfzl' (117216363101 unique, 106801405518 -> 105715724218 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0260.rsfzl' (79278879814 unique, 70322571361 -> 68533799661 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0265.rsfzl' (10635581505 unique, 9340457736 -> 9323728810 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0268.rsfzl' (33722563412 unique, 29156572583 -> 28624137472 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0262.rsfzl' (50735258365 unique, 43994407435 -> 42634189850 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0269.rsfzl' (53412577839 unique, 45304004567 -> 45249455212 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0256.rsfzl' (109757458377 unique, 98129797024 -> 94045613681 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0275.rsfzl' (57535951381 unique, 48951540252 -> 48848747789 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0277.rsfzl' (5541300173 unique, 5046615650 -> 5035984754 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0269.rsfzl' (81458952656 unique, 71860021729 -> 69029211508 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0274.rsfzl' (126576920001 unique, 111883653580 -> 108684604748 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0280.rsfzl' (61154350279 unique, 52291556348 -> 52122391849 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0268.rsfzl' (128623068450 unique, 116939610200 -> 115566580864 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0281.rsfzl' (48663480034 unique, 43600448008 -> 42594841038 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0283.rsfzl' (9011645892 unique, 8356520876 -> 8330639438 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0286.rsfzl' (64535645943 unique, 55449077762 -> 55324617592 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0274.rsfzl' (140667572071 unique, 123169469171 -> 121245176547 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0287.rsfzl' (77430253708 unique, 71294936056 -> 68868129088 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0288.rsfzl' (12596104697 unique, 11651920147 -> 11622354889 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0280.rsfzl' (107991840473 unique, 97675701805 -> 93478536817 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0292.rsfzl' (67773022831 unique, 58597645216 -> 58455915556 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0289.rsfzl' (44749968502 unique, 40581768149 -> 39964070114 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0294.rsfzl' (16431213401 unique, 15184538113 -> 15129607034 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0298.rsfzl' (70786713389 unique, 61689040028 -> 61178967584 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0306.rsfzl' (6055324511 unique, 5561699730 -> 5549690505 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0301.rsfzl' (45304680594 unique, 40732224363 -> 39491893942 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0300.rsfzl' (20046544114 unique, 18556626885 -> 18494404495 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0295.rsfzl' (102956691270 unique, 96315809694 -> 92451741406 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0301.rsfzl' (45810880033 unique, 41956678605 -> 40873145087 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0306.rsfzl' (23155536228 unique, 21735761201 -> 21452042066 bytes)
+ConsolidatorWorkerBody: black wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_black_0307.rsfzl' (75029031312 unique, 68101794051 -> 65840408765 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0310.rsfzl' (77461150121 unique, 68298995913 -> 67346370253 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0318.rsfzl' (6802418031 unique, 6291896306 -> 6255100378 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0295.rsfzl' (162957491902 unique, 146663450449 -> 141557393089 bytes)
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0312.rsfzl' (28315405840 unique, 26348888136 -> 26042261046 bytes)
+Checkpoint: pausing level 20 (white sub-pass, 573085333175 records consumed) to checkpoint...
+Checkpoint: wrote 'Y:\OthelloRingMaster\Store\storeDir\Level_0020_6x6_checkpoint'
+ConsolidatorWorkerBody: white wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_white_0318.rsfzl' (30613689378 unique, 28499477405 -> 28308395376 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0307.rsfzl' (73198954035 unique, 69104150801 -> 66157200683 bytes)
+ConsolidatorWorkerBody: white wi=1 merged 3 files -> 'E:\OthelloRingMaster\Store\writerDir\writer_white_0322.rsfzl' (84859605621 unique, 75104742696 -> 74215796993 bytes)
+ConsolidatorWorkerBody: black wi=0 merged 3 files -> 'D:\OthelloRingMaster\Store\writerDir\writer_black_0315.rsfzl' (44441747227 unique, 42465829627 -> 40544122740 bytes)
+Level 20: lifetime peak MW seg count so far 194/1024
+DoEndOfLevelMerge: level 20 merge-input breakdown -- white: 20 files (1409.91 GB) + 0 pool readers (0.00 GB, 0 boards)  |  black: 28 files (1650.87 GB) + 0 pool readers (0.00 GB, 0 boards)
+FATAL (exit code 6): [2026-10-16 11:59:17] RSFWriter: write failed on 'Y:\OthelloRingMaster\Store\storeDir\Level_0021_6x6_white_0000.ring34.rsfzl'

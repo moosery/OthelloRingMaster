@@ -37,6 +37,11 @@ only read from as reusable raw material. A companion project,
 level 0 to compute per-board win/tie/loss retrograde counts -- the actual best-move oracle
 this whole storage design exists to make possible.
 
+**Status: the 6x6 forward enumeration is complete** (finished 2026-12-13). It found
+41,641,253,119,985 unique boards across levels 0-32, stored in 20.03 TB. Full per-level
+results, the run's timeline and all its logs are in [`Results/6x6/`](Results/6x6/README.md).
+The next step is the retrograde calculator's real 6x6 run.
+
 ## Architecture
 
 ```
@@ -679,11 +684,12 @@ Player turn (black-to-move / white-to-move) is encoded in the filename, not the 
 | `cascade_temp_LNNN_black_NNNN.rsf` | Flat cascade temp file on F: (deleted after use) |
 | `cascade_ring_LNNN_black_NNNN.cellsinuse.rsfzl` (+ ...) | Ring-format cascade group temp files on F: (deleted after use) |
 
-## Performance (6x6, RTX 4080 SUPER)
+## Storage results (6x6)
 
-Real measured run (D:/E: NVMe, F: HDD, Y: NAS), read directly from each completed level's
+The complete 6x6 store (D:/E: NVMe, F: HDD, Y: NAS), read directly from each level's
 ring-store file trailers via `OthelloRingMasterStoreStats.exe` -- no decompression, real
-on-disk sizes. A board's raw representation is a 16-byte `{hi, lo}` key -- **128 bits** --
+on-disk sizes. Levels 0-11 are omitted here because they're tiny; the full table is in
+[`Results/6x6/`](Results/6x6/README.md). A board's raw representation is a 16-byte `{hi, lo}` key -- **128 bits** --
 so the `Bits/Board` column below is the real yardstick for how much the ring format plus
 delta+varint+LZ4 compression is actually squeezing out of each stored board.
 
@@ -702,12 +708,20 @@ delta+varint+LZ4 compression is actually squeezing out of each stored board.
 | 22 | 4.19 T  | 2,332.71 GB | 8,442.26 GB | 3.62 | 72.37% | 4.45 |
 | 23 | 6.02 T  | 3,098.07 GB | 12,087.51 GB | 3.90 | 74.37% | 4.12 |
 | 24 | 7.38 T  | 3,537.28 GB | 14,812.80 GB | 4.19 | 76.12% | 3.83 |
+| 25 | 7.34 T  | 3,281.31 GB | 14,711.09 GB | 4.48 | 77.69% | 3.58 |
+| 26 | 5.95 T  | 2,485.07 GB | 11,909.34 GB | 4.79 | 79.13% | 3.34 |
+| 27 | 3.73 T  | 1,462.18 GB | 7,475.89 GB | 5.11 | 80.44% | 3.13 |
+| 28 | 1.78 T  | 654.86 GB   | 3,568.42 GB | 5.45 | 81.65% | 2.94 |
+| 29 | 610.8 B | 211.39 GB   | 1,222.13 GB | 5.78 | 82.70% | 2.77 |
+| 30 | 141.4 B | 46.25 GB    | 282.91 GB   | 6.12 | 83.65% | 2.62 |
+| 31 | 19.6 B  | 6.04 GB     | 39.12 GB    | 6.48 | 84.56% | 2.47 |
+| 32 | 1.22 B  | 359.39 MB   | 2.44 GB     | 6.78 | 85.26% | 2.36 |
+| **All** | **41.64 T** | **20,025.86 GB** | **83,662.72 GB** | **4.18** | **76.06%** | **3.85** |
 
-**Compression keeps improving as the solve goes deeper** -- reduction crossed 50% by level
-14 and is past 76% by level 24, with no sign of leveling off yet. Against the raw 128-bit
-representation, that's a ~33x reduction per board by level 24, not just the ~4.2x shown by
-the `Ratio` column (which is only against this format's own already-compact uncompressed
-tier). Levels beyond 24 aren't complete yet for this run.
+**Compression keeps improving as the board fills** -- reduction crossed 50% by level 14,
+passed 76% at level 24 and reached 85% by level 32. Against the raw 128-bit representation,
+the whole store averages 3.85 bits/board, a ~33x reduction, not just the ~4.2x shown by the
+`Ratio` column (which is only against this format's own already-compact uncompressed tier).
 
 ## Project layout
 
@@ -760,6 +774,9 @@ OthelloRingMaster/
   OthelloRingMasterCalculatorCountsStats/  Per-level CSV calculator counts statistics tool (read-only, see its own --help)
   OthelloRingMasterLevelIndexer/  Splits a level's Ring_2/Ring_3_4 files into segments (whichever ring needs it, see its own --help)
   OthelloRingMasterBoardLookup/  Interactive board-lookup CLI (see its own --help)
+
+  Results/6x6/                   Final 6x6 run: per-level results, store stats CSV, solver
+                                   history CSV, and every log from the run
 ```
 
 ## Related
