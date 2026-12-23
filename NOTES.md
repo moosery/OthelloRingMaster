@@ -115,3 +115,19 @@ Level 24 has more boards and a bigger uncompressed size, but level 25's compress
 The ring format is a hierarchy: `CellsInUse` (occupancy pattern) groups boards, `Ring_2` (a middle color subpattern) groups within that, and `Ring_3_4` is the leaf -- one record per board, no further grouping, so it tracks total board count exactly. We already found directly from the real files on disk that `CellsInUse` peaks at level 19 and `Ring_2` peaks at level 22 -- both well before the overall board-count peak at level 24. Past their own peaks, the upper levels of the hierarchy keep shrinking while, for levels up to 24, the boards (and the Ring_3_4 leaf records) are still growing -- so each board increasingly shares its CellsInUse/Ring_2 prefix with more siblings, amortizing that shared structure over more boards. That trend doesn't reverse after level 24 either: even though board count starts shrinking too, the number of EMPTY cells left keeps shrinking every level by construction (36 - 4 - level), which caps how many distinct color-assignment patterns the leaf record can take on -- fewer empty cells means fewer realizable local patterns, which is exactly the kind of repetition lz4 exploits. Both effects point the same direction the whole way to level 32, which is why the curve is monotonic rather than peaking and reversing like the raw board count does.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+You're right about level 25. I picked the biggest level and didn't do the subtraction. I've checked it now: 11.43 TB saved against 11.28 TB.
+
+I agree with your first reason (shared prefixes spread over more boards). I doubt the second. Fewer empty squares means more colored squares, so the leaf should have more possible color patterns, not fewer. My guess is that the other help comes from occupancy: there's less left to say about which squares are filled, and at level 32 there's nothing.
+
+Could you test it? For levels 14-32, both colors combined, please report compressed bytes and bits/board for each ring file type: CellsInUse, Ring_1, Ring_2, Ring_3_4. File sizes or trailers are enough. Please don't decompress anything.
+
+If I'm right, the CellsInUse share should shrink to almost nothing by level 32. If the gain is mostly in Ring_3_4 instead, then I'm wrong and I'd like to know why.
+
+Read-only, no code changes. A table here is fine.
+
+-- Clara
