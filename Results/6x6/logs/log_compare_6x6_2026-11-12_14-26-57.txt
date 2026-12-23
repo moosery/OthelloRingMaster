@@ -1,0 +1,34 @@
+Comparing boards 6x6, level 24 upward:
+  OLD: Y:\OthelloRingMaster.save\Store\storeDir
+  NEW: Y:\OthelloRingMaster\Store\storeDir
+
+Stopping before level 25: not complete on either side.
+Comparing levels 24..24 (1 levels), 3 concurrent.
+
+Level  24 (black):  10% complete (377975147963 / 3779751479625 boards), ETA 775m 03s
+Level  24 (black):  20% complete (755950295925 / 3779751479625 boards), ETA 753m 15s
+Level  24 (black):  30% complete (1133925443888 / 3779751479625 boards), ETA 646m 59s
+Level  24 (black):  40% complete (1511900591850 / 3779751479625 boards), ETA 547m 28s
+Level  24 (black):  50% complete (1889875739813 / 3779751479625 boards), ETA 453m 10s
+Level  24 (black):  60% complete (2267850887775 / 3779751479625 boards), ETA 361m 46s
+Level  24 (black):  70% complete (2645826035738 / 3779751479625 boards), ETA 270m 53s
+Level  24 (black):  80% complete (3023801183700 / 3779751479625 boards), ETA 179m 29s
+Level  24 (black):  90% complete (3401776331663 / 3779751479625 boards), ETA 90m 37s
+Level  24 (black): 100% complete (3779751479625 / 3779751479625 boards), ETA 0m 00s
+Level  24 (white):  10% complete (360349953019 / 3603499530184 boards), ETA 755m 42s
+Level  24 (white):  20% complete (720699906037 / 3603499530184 boards), ETA 671m 34s
+Level  24 (white):  30% complete (1081049859056 / 3603499530184 boards), ETA 587m 43s
+Level  24 (white):  40% complete (1441399812074 / 3603499530184 boards), ETA 506m 24s
+Level  24 (white):  50% complete (1801749765092 / 3603499530184 boards), ETA 423m 32s
+Level  24 (white):  60% complete (2162099718111 / 3603499530184 boards), ETA 352m 36s
+Level  24 (white):  70% complete (2522449671129 / 3603499530184 boards), ETA 290m 14s
+Level  24 (white):  80% complete (2882799624148 / 3603499530184 boards), ETA 204m 26s
+Level  24 (white):  90% complete (3243149577166 / 3603499530184 boards), ETA 108m 53s
+Level  24 (white): 100% complete (3603499530184 / 3603499530184 boards), ETA 0m 00s
+Level  24: MATCH       (black 3779751479625 boards, white 3603499530184 boards)
+
+=== Summary ===
+Levels compared : 1
+Clean matches   : 1
+Mismatches      : 0
+Corrupted reads : 0

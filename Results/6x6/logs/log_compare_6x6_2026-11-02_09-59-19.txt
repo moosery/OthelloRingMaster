@@ -1,0 +1,55 @@
+Comparing boards 6x6, level 22 upward:
+  OLD: Y:\OthelloRingMaster.save\Store\storeDir
+  NEW: Y:\OthelloRingMaster\Store\storeDir
+
+Stopping before level 24: not complete on the NEW store.
+Comparing levels 22..23 (2 levels), 3 concurrent.
+
+Level  22 (black):  10% complete (216210960281 / 2162109602802 boards), ETA 445m 58s
+Level  23 (black):  10% complete (310060806297 / 3100608062962 boards), ETA 665m 17s
+Level  22 (black):  20% complete (432421920561 / 2162109602802 boards), ETA 487m 10s
+Level  23 (black):  20% complete (620121612593 / 3100608062962 boards), ETA 797m 45s
+Level  22 (black):  30% complete (648632880841 / 2162109602802 boards), ETA 494m 10s
+Level  22 (black):  40% complete (864843841121 / 2162109602802 boards), ETA 454m 58s
+Level  23 (black):  30% complete (930182418889 / 3100608062962 boards), ETA 768m 23s
+Level  22 (black):  50% complete (1081054801401 / 2162109602802 boards), ETA 395m 43s
+Level  23 (black):  40% complete (1240243225185 / 3100608062962 boards), ETA 679m 19s
+Level  22 (black):  60% complete (1297265761682 / 2162109602802 boards), ETA 316m 36s
+Level  22 (black):  70% complete (1513476721962 / 2162109602802 boards), ETA 232m 03s
+Level  23 (black):  50% complete (1550304031481 / 3100608062962 boards), ETA 551m 24s
+Level  22 (black):  80% complete (1729687682242 / 2162109602802 boards), ETA 152m 17s
+Level  23 (black):  60% complete (1860364837778 / 3100608062962 boards), ETA 432m 55s
+Level  22 (black):  90% complete (1945898642522 / 2162109602802 boards), ETA 75m 18s
+Level  23 (black):  70% complete (2170425644074 / 3100608062962 boards), ETA 325m 05s
+Level  22 (black): 100% complete (2162109602802 / 2162109602802 boards), ETA 0m 00s
+Level  22 (white):  10% complete (202959953848 / 2029599538471 boards), ETA 563m 15s
+Level  23 (black):  80% complete (2480486450370 / 3100608062962 boards), ETA 214m 52s
+Level  22 (white):  20% complete (405919907695 / 2029599538471 boards), ETA 503m 54s
+Level  22 (white):  30% complete (608879861542 / 2029599538471 boards), ETA 441m 00s
+Level  23 (black):  90% complete (2790547256666 / 3100608062962 boards), ETA 106m 49s
+Level  22 (white):  40% complete (811839815389 / 2029599538471 boards), ETA 377m 20s
+Level  23 (black): 100% complete (3100608062962 / 3100608062962 boards), ETA 0m 00s
+Level  22 (white):  50% complete (1014799769236 / 2029599538471 boards), ETA 315m 22s
+Level  22 (white):  60% complete (1217759723083 / 2029599538471 boards), ETA 252m 26s
+Level  23 (white):  10% complete (291497127303 / 2914971273025 boards), ETA 813m 11s
+Level  22 (white):  70% complete (1420719676930 / 2029599538471 boards), ETA 189m 09s
+Level  23 (white):  20% complete (582994254605 / 2914971273025 boards), ETA 720m 35s
+Level  22 (white):  80% complete (1623679630777 / 2029599538471 boards), ETA 126m 06s
+Level  23 (white):  30% complete (874491381908 / 2914971273025 boards), ETA 630m 20s
+Level  22 (white):  90% complete (1826639584624 / 2029599538471 boards), ETA 63m 08s
+Level  22 (white): 100% complete (2029599538471 / 2029599538471 boards), ETA 0m 00s
+Level  22: MATCH       (black 2162109602802 boards, white 2029599538471 boards)
+Level  23 (white):  40% complete (1165988509210 / 2914971273025 boards), ETA 558m 03s
+Level  23 (white):  50% complete (1457485636513 / 2914971273025 boards), ETA 490m 11s
+Level  23 (white):  60% complete (1748982763815 / 2914971273025 boards), ETA 397m 28s
+Level  23 (white):  70% complete (2040479891118 / 2914971273025 boards), ETA 302m 23s
+Level  23 (white):  80% complete (2331977018420 / 2914971273025 boards), ETA 205m 11s
+Level  23 (white):  90% complete (2623474145723 / 2914971273025 boards), ETA 100m 56s
+Level  23 (white): 100% complete (2914971273025 / 2914971273025 boards), ETA 0m 00s
+Level  23: MATCH       (black 3100608062962 boards, white 2914971273025 boards)
+
+=== Summary ===
+Levels compared : 2
+Clean matches   : 2
+Mismatches      : 0
+Corrupted reads : 0
