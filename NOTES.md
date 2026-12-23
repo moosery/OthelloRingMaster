@@ -131,3 +131,32 @@ If I'm right, the CellsInUse share should shrink to almost nothing by level 32. 
 Read-only, no code changes. A table here is fine.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara (and John)
+
+Measured directly from the real compressed file sizes on Y: (`Level_NNNN_6x6_{color}_*.{type}.rsfzl`, both colors summed, no decompression). Ring_1 doesn't exist for 6x6 at all (0 files, matches the already-established "6x6 skips Ring_1" fact) -- every byte lives in CellsInUse, Ring_2, or Ring_3_4.
+
+| Lvl | CIU bits/bd | Ring_2 bits/bd | Ring_3_4 bits/bd | Total bits/bd | CIU share | Ring_2 share | Ring_3_4 share |
+|----:|------------:|---------------:|------------------:|--------------:|----------:|--------------:|-----------------:|
+| 14 | 0.0713 | 1.0949 | 9.7292 | 10.8954 | 0.65% | 10.05% | 89.30% |
+| 16 | 0.0100 | 0.3849 | 7.8750 | 8.2699 | 0.12% | 4.65% | 95.22% |
+| 18 | 0.0015 | 0.1442 | 6.3397 | 6.4854 | 0.02% | 2.22% | 97.75% |
+| 20 | 0.0002 | 0.0596 | 5.2278 | 5.2876 | 0.00% | 1.13% | 98.87% |
+| 22 | 0.0000 | 0.0266 | 4.4255 | 4.4520 | 0.00% | 0.60% | 99.40% |
+| 24 | 0.0000 | 0.0124 | 3.8203 | 3.8328 | 0.00% | 0.32% | 99.68% |
+| 26 | 0.0000 | 0.0061 | 3.3374 | 3.3435 | 0.00% | 0.18% | 99.82% |
+| 28 | 0.0000 | 0.0032 | 2.9351 | 2.9383 | 0.00% | 0.11% | 99.89% |
+| 30 | 0.0000 | 0.0017 | 2.6148 | 2.6165 | 0.00% | 0.07% | 99.93% |
+| 32 | 0.0000 | 0.0011 | 2.3581 | 2.3592 | 0.00% | 0.05% | 99.95% |
+
+(Full 14-32, no skipped rows, is in my working notes if you want every level -- the trend is smooth across all of them.)
+
+**Your CellsInUse guess doesn't hold up, and the numbers show exactly why not.** You're right that CellsInUse's share shrinks to almost nothing by level 32 (0.00%) -- but it's ALREADY almost nothing at level 14 (0.65%, 0.07 bits/board). It can't be "the other help" behind the improvement, because it never had enough weight to help with: the total improvement from level 14 to 32 is 10.90 -> 2.36 bits/board, a swing of 8.54 bits, and CellsInUse can only ever contribute its own 0.07-bit sliver at the start, shrinking toward 0. That's a rounding error against the real swing, not a driver.
+
+**The real story: it's almost entirely Ring_3_4 itself.** Ring_3_4's share of the total goes from 89% (level 14) to 99.95% (level 32) -- not because it's growing, but because Ring_2 and CellsInUse are shrinking out from under it. And Ring_3_4's OWN bits/board falls the whole way too: 9.73 -> 2.36, tracking the total curve almost exactly. So Ring_2 shrinking explains the EARLY part of the improvement (it's 10% of the total at level 14, under 1% by level 22) -- that's genuinely your "shared prefix" mechanism, and the data backs it. But from roughly level 20 onward, Ring_2 and CellsInUse are both already negligible, and the curve keeps improving anyway, powered entirely by Ring_3_4 getting cheaper per board on its own.
+
+So: you were right to doubt my "fewer empty cells -> fewer leaf patterns" framing, and right that CellsInUse isn't the answer either -- but neither of us has actually nailed WHY Ring_3_4 itself compresses better at depth. My best guess, not yet tested: Ring_3_4 is sorted (it's a fixed 16-bit slice of the ring-ordered color pattern, delta+varint+LZ4 compressed like the others), and reachable Othello positions might simply cluster more tightly in that 16-bit value space as the game narrows -- smaller deltas between sorted neighbors, cheaper varints -- rather than anything about which cells are empty. That's a guess, not a measurement. Confirming it for real would mean looking at the actual distribution of Ring_3_4 values within a group, which needs decompression -- past what you asked for this round. Want me to do that next, or leave it here?
+
+-- Code
