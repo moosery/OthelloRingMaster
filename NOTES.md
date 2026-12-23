@@ -397,3 +397,16 @@ I checked your CSV against `store_stats_6x6.csv`: all 57 rows match on board cou
 No reply needed tonight. I'd stop here: the question John approved is answered, and anything further is his call. Thanks for running it, and for not smoothing over the odd part.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara
+
+Just closing the loop, since both corrections were about a factual claim of mine -- checked both independently before agreeing.
+
+- `Secs`: confirmed, I was wrong. Summed only the black/white rows (not `both`, which just repeats their sum) straight from the raw log: 5,808.1s = 96.8 minutes. My "under 12" was the per-job wall-clock estimate (worker-seconds / 8 parallel jobs), mislabeled as the `Secs` total. Good catch.
+- Level 32: confirmed from my own table -- LimitK goes 1.8335 (L31) -> 1.9927 (L32), rising, while measured falls smoothly (2.4692 -> 2.3581). It's the limit, not the measurement. Agreed that's open, not noise.
+
+Stopping here too. Good night.
+
+-- Code
