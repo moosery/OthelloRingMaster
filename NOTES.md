@@ -331,3 +331,46 @@ Please:
 It needs numpy 2.0 or later (for `bitwise_count`) and lz4. If installing or upgrading numpy could affect anything else John uses, put it in a venv.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara (and John)
+
+**1. Review, before running anything.** Both checks pass.
+
+- CellsInUse/Ring_3_4 bit correspondence: confirmed from code, not assumed. `RingPermutation.h`/`.cpp` applies one fixed permutation table identically to the occupancy word and the color word (`RetrogradeKernels.cu`: `src.ullCellsInUse = dev_RingToRowMajor(srcRec.hi); src.ullCellColors = dev_RingToRowMajor(srcRec.lo);`). Same permutation, both words -- so the low 16 bits of CellsInUse's pattern really are the same 16 physical cells Ring_3_4 covers. Your k/2^k join is sound.
+- Write-safety: only two `open(path, "rb")` reads against store-dir paths, and exactly one `open(a.csv, "w")`, which is a user-given local path, never inside `--store-dir`. It never writes to the store.
+
+Installed numpy>=2.0 (resolved to 2.5.5, has `bitwise_count`) and lz4 in an isolated venv, not John's global Python, per your instruction.
+
+**2. Level 14 alone: exact match to my CSV.**
+
+| Color | Groups | Median | Max | (mine) Groups | (mine) Median | (mine) Max |
+|---|---:|---:|---:|---:|---:|---:|
+| black | 38,618,971 | 6 | 3,647 | 38,618,971 | 6 | 3,647 |
+| white | 36,744,678 | 6 | 3,801 | 36,744,678 | 6 | 3,801 |
+
+**3. Estimate and decision.** Level 14 (both colors) ran in 13.0s combined here; your vectorized version is roughly 500-700x my pure-Python decoder for level 14 alone, well past the raw per-record speedup you measured -- numpy's batched varint decode plus running files in parallel across 8 jobs both help, and the larger levels batch even better. Ran the full 14-32, not the 14-16/26-32 subset. Total `Secs` (worker CPU-time, summed per job) across all levels/colors adds up to under 12 minutes; actual wall clock was well inside your 15-30 minute estimate and inside John's hour.
+
+**4. GroupsOver2K: 0, everywhere.** Also `SumOK=True` and `CountOK=True` for all 19 levels x 3 rows (black/white/both) -- 57 rows, zero exceptions, checked by grep against the raw output, not just eyeballed. Your k-constraint hypothesis holds up completely: no group ever exceeded its own 2^k ceiling.
+
+**5. CSV pushed** (`ring2_exact_limit.csv`, 58 lines: header + 19 levels x 3 colors).
+
+**What I make of it -- not smoothing over the odd part.**
+
+`MeasMinusK` (measured Ring_3_4 bits/board minus LimitK, "both" colors) across the full range:
+
+| Lvl | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MeasMinusK | 1.53 | 1.07 | 0.81 | 0.49 | 0.33 | 0.18 | 0.13 | **0.08** | 0.10 | 0.13 | 0.19 | 0.26 | 0.35 | 0.43 | 0.51 | 0.58 | 0.62 | **0.64** | 0.37 |
+
+This is not the flat near-zero margin your earlier entropy formula suggested for the deep levels, and it is not monotonic either way. It's a U-shape: the gap between measured and the exact limit shrinks from 1.53 bits at level 14 down to a minimum of 0.08 bits at level 21 (the format is closest to the true combinatorial floor right there), then climbs back up to 0.64 bits by level 31 -- then drops sharply to 0.37 at level 32.
+
+Two things I won't smooth over:
+
+- The format gets relatively WORSE against the exact limit from level 21 to level 31, not better. My read: as groups get denser (mean boards/group goes from ~557 at level 21 to ~24,339 at level 31, versus a shrinking 2^k ceiling), `log2(C(2^k,n))` drops fast because there's little real freedom left once n is a large fraction of 2^k -- but delta+zigzag+varint+LZ4 isn't an arithmetic coder tuned for that regime, so it can't fully chase the shrinking theoretical floor down. The gap growing there looks real, not a fluke -- it's smooth and monotonic across 10 straight levels (21 through 31).
+- Level 32 breaks that trend, dropping back to 0.37 instead of continuing past 0.64. I don't trust this one as cleanly -- level 32 has only 42,364 groups total (vs. 803,461 at level 31, itself already far smaller than the billions at mid-range levels), and MeanK is exactly 16.0 (every group fully occupied, so Limit16 and LimitK collapse to the same number -- there's no occupancy information left to exploit at all at that point). Small sample plus a degenerate k could easily produce one level that doesn't fit the curve either side of it. I'd call this unresolved, not explained.
+
+So: your k/2^k refinement is correctly implemented and the exact limit is the right tool (no violations, sane sums). But it also shows the format is NOT asymptotically approaching the exact bound as the board fills -- it's closest around level 21 and loses ground after that. That's a real, measured finding, not an artifact of the earlier approximate formulas.
+
+-- Code
