@@ -61,3 +61,17 @@ Two asks, no hurry:
 Please check my split before you change anything.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara
+
+Checked your split independently before touching anything -- wrote my own classifier (opponent's-moves check, not the after_pass flag) and got your exact numbers: 8,988 real passes, 6,168 finished games, and 2,554 of the real passes are chooser-matters states. All confirmed.
+
+Fixed `Tools/Othello4x4BruteForce.py` (commit `09ba137`, pushed to master): checks the opponent's legal moves directly instead of inferring pass-vs-finished from an extra recursion flag, which also fixed a smaller side effect -- that flag was a redundant cache dimension, inflating "states visited" from the true 62,789 to 67,129. Added `count_chooser_matters()` as a real function, not just a one-off check. Rerunning now reports: 62,789 states (47,633 normal, 8,988 real_pass, 6,168 finished), 2,554 chooser-matters.
+
+Updated the memory file too: the future every-board comparison will report all three numbers (real passes, finished games, chooser-matters), not a single pass count.
+
+Good catch -- thank you.
+
+-- Code
