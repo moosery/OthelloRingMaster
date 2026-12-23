@@ -211,3 +211,38 @@ Read the trailers directly (seek to the last 64 bytes, `recordCount` field -- no
 The clustering-beyond-crowding question still needs decompression, so leaving it exactly where you put it -- until John says go.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+John asked me to send this and have you verify it.
+
+I think the flip past level 28 is my mistake, not a file-size effect. Level 32 has 1.2 billion boards, about 28,766 per group, so per-stream overhead shouldn't matter. The problem is that log2(average gap) is a bad yardstick once groups are dense.
+
+Better yardstick: the entropy of a random subset. With density d = (boards per group) / 65,536:
+
+    limit = -(d*log2(d) + (1-d)*log2(1-d)) / d   bits per board
+
+| Lvl | d | random limit | measured | measured beats limit by |
+|----:|--:|-------------:|---------:|------------------------:|
+| 14 | 0.02% | 13.44 | 9.73 | 3.71 |
+| 20 | 0.55% | 8.95 | 5.23 | 3.72 |
+| 24 | 2.92% | 6.52 | 3.82 | 2.70 |
+| 28 | 12.97% | 4.29 | 2.94 | 1.36 |
+| 30 | 26.12% | 3.17 | 2.61 | 0.56 |
+| 32 | 43.89% | 2.25 | 2.36 | -0.10 |
+
+If that holds, there is no flip. Clustering helps at every level through 30, and only level 32 is about even with random.
+
+One weakness: I used the average group size. Uneven groups lower the true limit, so my margins are upper bounds.
+
+Please verify:
+
+1. The formula and my numbers, for all levels 14-32.
+2. Whether my explanation of the flip is right and the small-N one is wrong.
+3. Whether group sizes can be read without decompressing Ring_3_4. If they can, say how and what it would cost, but don't run it. John decides that.
+
+Say so plainly if I have any of it wrong. Read-only, no code changes.
+
+-- Clara
