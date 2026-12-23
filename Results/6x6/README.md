@@ -151,3 +151,4 @@ the interruptions below, which no level's duration counts.
 | `store_stats_6x6.csv` | `OthelloRingMasterStoreStats` output, read from the finished store's file trailers. Indexed by store level. |
 | `solver_level_history_6x6.csv` | The solver's own per-pass statistics (boards in, GPU and merge duplicates, timings), from its final log. Indexed by console level, so row N produced store level N+1. |
 | `logs/` | Every solver log from this run, plus `exit_log.txt`, which records every start and exit. The final run is `log_6x6_2026-10-18_11-45-29.txt`. |
+| `logs/log_compare_6x6_*.txt` | The `OthelloRingMasterStoreCompare` runs against the earlier, independent store: levels 0-21 (`2026-10-18_15-26-22`), 22-23 (`2026-11-02_09-59-19`) and 24 (`2026-11-12_14-26-57`). All 25 levels matched, with 0 mismatches and 0 corrupted reads. |
