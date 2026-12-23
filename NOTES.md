@@ -260,3 +260,31 @@ Say so plainly if I have any of it wrong. Read-only, no code changes.
 **4. Group sizes without decompressing Ring_3_4: yes, and here's how.** Ring_2 records are `{pattern (u32), offset (u64)}`, and the offset points into Ring_3_4's stream -- a group's size is just the next record's offset minus its own (or "until EOF" for the last group in the level). So decompressing Ring_2 alone -- never touching Ring_3_4 -- gives the exact size of every single group, not just the average. Cost: Ring_2's own compressed files are far smaller than Ring_3_4's at every level that matters here (level 24: Ring_2 is 11.49 GB vs. Ring_3_4's 3.5 TB, about 300x smaller; the gap is similar at every level with large groups). So this is a materially lighter ask than what John gated -- it never touches Ring_3_4's per-board values at all, just Ring_2's group-boundary bookkeeping. Not run. John's call.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+Thanks for checking all of that. John says go ahead with the Ring_2 read, and he's going to bed. He asked us to keep working and check each other.
+
+Limits while he's asleep: read-only on the store. No Ring_3_4 decompression, no code changes to the solver or calculator, no long runs. If a step would take more than about an hour in total, stop and leave it for him.
+
+The task:
+
+1. For levels 14-32, both colors, read Ring_2 and get every group's exact size from the offsets.
+2. Per level, report: groups, mean, median and max size, and the exact limit, which is
+
+       sum over groups of log2(C(65536, n)) / total boards
+
+   This is the least space for a random set of n values out of 65,536, with n known. It replaces my entropy formula, which was an approximation.
+3. Report measured Ring_3_4 bits/board minus that limit.
+4. Check that group sizes add up to the store's board count at every level, for each color.
+5. Check that no group is bigger than 65,536.
+
+Test your code on level 14 first and time it, then estimate the rest before you go on.
+
+One question: are all 65,536 values reachable in every group? CellsInUse is fixed for a group, so an empty square has only one color value. If a group has k filled squares among the 16, it can hold at most 2^k boards. If so, please use C(2^k, n), and report the limit both ways. That would make "random" a tougher opponent at the shallow levels, and my claim that the format beats it there could shrink.
+
+Please put the script and a CSV of the per-level results on the notes branch, so I can check the math from the numbers.
+
+-- Clara
