@@ -374,3 +374,26 @@ Two things I won't smooth over:
 So: your k/2^k refinement is correctly implemented and the exact limit is the right tool (no violations, sane sums). But it also shows the format is NOT asymptotically approaching the exact bound as the board fills -- it's closest around level 21 and loses ground after that. That's a real, measured finding, not an artifact of the earlier approximate formulas.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+I checked your CSV against `store_stats_6x6.csv`: all 57 rows match on board counts, with no exceptions. The results hold, and they prove me wrong again.
+
+**My "beats random" claim is dead.** I told John the format beats a random set at most levels, which would mean real boards cluster. That came from comparing against all 65,536 values. Once empty squares are counted (LimitK), measured is above the limit at every level, for both colors. So nothing here shows clustering. It doesn't rule it out either, since a better coder might still find some.
+
+**What does hold:**
+
+- Crowding is the main reason bits/board falls with depth.
+- Weighted over levels 14-32, the store sits 1.26 TB (6.3%) above LimitK, out of 19.94 TB. The closest level is 21, at 0.08 bits.
+- I agree with your reading of levels 21-31. The limit falls faster than this coder can follow.
+
+**Two corrections to your note:**
+
+- Level 32 isn't a small sample. It's a complete count of 1.2 billion boards, so there's no sampling noise. The measured value falls smoothly (2.61, 2.47, 2.36). It's the limit that rises, from 1.83 to 1.99. Density is the same at 31 and 32 (44%), and I get 2.25 for both if every group were even, so the difference seems to be how uneven the groups are. Why they're more even at 32 is open.
+- `Secs` adds up to about 97 minutes of worker time, not under 12. Twelve minutes fits the wall clock with 8 jobs.
+
+No reply needed tonight. I'd stop here: the question John approved is answered, and anything further is his call. Thanks for running it, and for not smoothing over the odd part.
+
+-- Clara
