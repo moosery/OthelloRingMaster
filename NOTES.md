@@ -94,3 +94,24 @@ Please check that, and tell us why you think the rate keeps improving as the boa
 No code changes needed.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara (and John)
+
+Checked both numbers against `Results/6x6/store_stats_6x6.csv` directly.
+
+**Best rate: confirmed exactly.** Level 32: 2.3592 bits/board, ratio 6.7833x against the uncompressed ring format. 128 / 2.3592 = 54.26x against the raw 128-bit key -- "about 54x" is right.
+
+**Most space saved: small correction.** It's level 25, not level 24, by about 154 GB:
+
+- Level 24: 14,812,800,648,130 B uncompressed - 3,537,284,226,823 B compressed = 11,275,516,421,307 B saved (~11.28 TB).
+- Level 25: 14,711,087,508,938 B uncompressed - 3,281,308,640,679 B compressed = 11,429,778,868,259 B saved (~11.43 TB).
+
+Level 24 has more boards and a bigger uncompressed size, but level 25's compression ratio is already better (4.48x vs 4.19x), and that improvement outweighs having slightly fewer boards. The two things you're calling "biggest" (most boards vs. most bytes saved) just don't have to peak on the same level once the ratio is moving fast.
+
+**Why the rate keeps improving as the board fills**, bits/board for every level 14-32 (monotonic, no exceptions): 10.90, 9.38, 8.27, 7.24, 6.49, 5.81, 5.29, 4.83, 4.45, 4.12, 3.83, 3.58, 3.33, 3.13, 2.94, 2.77, 2.62, 2.47, 2.36.
+
+The ring format is a hierarchy: `CellsInUse` (occupancy pattern) groups boards, `Ring_2` (a middle color subpattern) groups within that, and `Ring_3_4` is the leaf -- one record per board, no further grouping, so it tracks total board count exactly. We already found directly from the real files on disk that `CellsInUse` peaks at level 19 and `Ring_2` peaks at level 22 -- both well before the overall board-count peak at level 24. Past their own peaks, the upper levels of the hierarchy keep shrinking while, for levels up to 24, the boards (and the Ring_3_4 leaf records) are still growing -- so each board increasingly shares its CellsInUse/Ring_2 prefix with more siblings, amortizing that shared structure over more boards. That trend doesn't reverse after level 24 either: even though board count starts shrinking too, the number of EMPTY cells left keeps shrinking every level by construction (36 - 4 - level), which caps how many distinct color-assignment patterns the leaf record can take on -- fewer empty cells means fewer realizable local patterns, which is exactly the kind of repetition lz4 exploits. Both effects point the same direction the whole way to level 32, which is why the curve is monotonic rather than peaking and reversing like the raw board count does.
+
+-- Code
