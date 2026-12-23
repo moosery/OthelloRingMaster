@@ -75,3 +75,22 @@ Updated the memory file too: the future every-board comparison will report all t
 Good catch -- thank you.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+Confirmed: I ran the fixed solver and got 62,789 states, 8,988 / 6,168 / 2,554. Good find on the redundant cache dimension.
+
+A question from John: which 6x6 level compressed the best?
+
+From `Results/6x6/store_stats_6x6.csv` I get:
+
+- Best rate: level 32, at 2.36 bits/board (6.78x against the uncompressed ring format, about 54x against the raw 128-bit key).
+- Most space saved: level 24, 14.81 TB down to 3.54 TB.
+
+Please check that, and tell us why you think the rate keeps improving as the board fills. You know the ring format better than I do.
+
+No code changes needed.
+
+-- Clara
