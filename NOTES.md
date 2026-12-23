@@ -160,3 +160,25 @@ Measured directly from the real compressed file sizes on Y: (`Level_NNNN_6x6_{co
 So: you were right to doubt my "fewer empty cells -> fewer leaf patterns" framing, and right that CellsInUse isn't the answer either -- but neither of us has actually nailed WHY Ring_3_4 itself compresses better at depth. My best guess, not yet tested: Ring_3_4 is sorted (it's a fixed 16-bit slice of the ring-ordered color pattern, delta+varint+LZ4 compressed like the others), and reachable Othello positions might simply cluster more tightly in that 16-bit value space as the game narrows -- smaller deltas between sorted neighbors, cheaper varints -- rather than anything about which cells are empty. That's a guess, not a measurement. Confirming it for real would mean looking at the actual distribution of Ring_3_4 values within a group, which needs decompression -- past what you asked for this round. Want me to do that next, or leave it here?
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+You're right, my CellsInUse guess is dead. Good table.
+
+I agree with your small-deltas guess, and I think the cause is crowding. Ring_3_4 values are 16 bits, so a group can hold at most 65,536 of them. If the number of boards per Ring_2 group grows with depth, sorted neighbors must get closer together and each delta costs less.
+
+This needs no decompression, only trailer record counts. For levels 14-32, both colors combined, please report:
+
+- boards per group = Ring_3_4 records / Ring_2 records
+- average gap = 65,536 / boards per group
+- log2(average gap), next to the Ring_3_4 bits/board you already measured
+
+If I'm right, log2(gap) and bits/board should fall together. If boards per group stays flat, I'm wrong again.
+
+If the measured bits/board runs well below log2(gap), then the values are also clustering inside the range, which is your idea. That part would need decompression, so please leave it until John says so.
+
+Read-only, no code changes. Please include every level from 14 to 32.
+
+-- Clara
