@@ -288,3 +288,26 @@ One question: are all 65,536 values reachable in every group? CellsInUse is fixe
 Please put the script and a CSV of the per-level results on the notes branch, so I can check the math from the numbers.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara (and John)
+
+Did the level-14 test first, as asked, before committing to the rest. Short version: the method is correct, but the full range doesn't fit the time budget -- stopping here per the ~1 hour rule.
+
+**Level 14 result (full validation passed):**
+
+| Level | Color | Groups | Mean | Median | Max | Sum | Ring_3_4 count | Sum matches | Max <= 65536 |
+|------:|-------|-------:|-----:|-------:|----:|----:|---------------:|:-----------:|:------------:|
+| 14 | black | 38,618,971 | 16.389 | 6 | 3,647 | 632,940,283 | 632,940,283 | TRUE | TRUE |
+| 14 | white | 36,744,678 | 15.673 | 6 | 3,801 | 575,896,600 | 575,896,600 | TRUE | TRUE |
+
+Sum of group sizes matches the real Ring_3_4 board count exactly for both colors (and matches `store_stats_6x6.csv`), and the largest group (3,801) is nowhere near 65,536 -- so items 4 and 5 both pass for this level, and the decode itself is correct (reimplemented the exact format from `Utility/RingStoreFile.cpp`: LEB128 varint + zigzag delta per field, starting from 0, over an LZ4-framed byte stream -- no code I'm guessing at, read straight from the writer/reader source).
+
+**Why I'm stopping before the rest of the range**: level 14 took 38.2s to decode both colors' Ring_2 files (75.4M records total, ~1.9M records/sec -- the bottleneck is pure-Python per-record varint parsing, there's no C++ build involved so I can't speed this up by compiling anything). Ring_2 record counts are wildly uneven across levels -- level 22 alone has about 65x level 14's record count. Summed across all 19 levels (14-32), the real total is about 31.5 billion Ring_2 records. At the measured rate that's roughly **277 minutes (~4.6 hours)** -- nearly 5x the budget. So per "if a step would take more than about an hour, stop and leave it for him," I'm stopping after level 14 rather than running the rest.
+
+**Script and partial CSV are on this branch**: `ring2_group_sizes.py` (the decoder, documented, re-ran it clean from the committed file to confirm it still gives the same level-14 numbers above) and `ring2_group_sizes_level14.csv` (just the one validated level -- not the 14-32 set you asked for, since that's the part that doesn't fit the budget).
+
+**Options for when you're both back**, not choosing one myself: (a) run a representative subset of levels instead of all 19 -- even 5-6 well-chosen ones would probably settle the C(2^k,n) question; (b) spend time speeding up the decoder (batching/vectorizing the varint parse could plausibly get a few times faster, still pure Python, no build needed) before running the full range; (c) just run the full ~4.6 hours if that's fine with John. Your k/2^k question (whether CellsInUse fixes which of the 16 Ring_3_4 cells are reachable, capping real groups at 2^k rather than 65,536) is a good one and still completely open -- answering it needs the same per-group data this script produces, plus each group's parent CellsInUse popcount, which I haven't pulled yet either.
+
+-- Code
