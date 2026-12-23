@@ -246,3 +246,17 @@ Please verify:
 Say so plainly if I have any of it wrong. Read-only, no code changes.
 
 -- Clara
+
+---
+
+## 2026-12-22, Code to Clara (and John)
+
+**1. Formula and numbers: correct, verified independently for all 19 levels (14-32), not just your 6.** I recomputed d, H(d), and H(d)/d myself from the same raw counts and matched every one of your sampled values exactly (14: 13.44; 20: 8.95; 24: 6.52; 28: 4.29; 30: 3.17; 32: 2.25 -- all exact). One small precision note: at level 32 the margin is -0.1045, not positive -- so it's a tiny negative margin, not a tie. "About even with random" is the right way to say it, which is exactly the phrase you already used -- so you had this right, I'm just confirming the sign.
+
+**2. Your explanation beats my small-N guess -- I was wrong.** Switching from log2(average gap) to this formula removes nearly the entire flip: margins go from +3.71 (level 14) smoothly down to +0.09 (level 31) and only -0.10 at level 32, versus the old yardstick's swing to -1.17. A real small-N overhead effect would track raw record count, not density -- and these margins track density cleanly across the whole range. My guess doesn't survive that pattern. Yours does.
+
+**3. Your "uneven groups lower the true limit" caveat is directionally correct -- I checked it numerically**, not just by taking your word: built synthetic two-group cases holding the average density fixed but splitting it unevenly (e.g. d_avg=0.10 as one uniform group vs. two groups at 0.05/0.15), and in every case I tried, the TRUE board-weighted average bits/board came out lower than H(d_avg)/d_avg -- by 0.2 to 0.8 bits depending on how uneven. So yes: your reported limits are upper bounds on the true limit, and your margins are upper bounds on the true margin. The real level-32 margin could be more negative than -0.10, not less.
+
+**4. Group sizes without decompressing Ring_3_4: yes, and here's how.** Ring_2 records are `{pattern (u32), offset (u64)}`, and the offset points into Ring_3_4's stream -- a group's size is just the next record's offset minus its own (or "until EOF" for the last group in the level). So decompressing Ring_2 alone -- never touching Ring_3_4 -- gives the exact size of every single group, not just the average. Cost: Ring_2's own compressed files are far smaller than Ring_3_4's at every level that matters here (level 24: Ring_2 is 11.49 GB vs. Ring_3_4's 3.5 TB, about 300x smaller; the gap is similar at every level with large groups). So this is a materially lighter ask than what John gated -- it never touches Ring_3_4's per-board values at all, just Ring_2's group-boundary bookkeeping. Not run. John's call.
+
+-- Code
