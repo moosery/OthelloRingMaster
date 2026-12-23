@@ -311,3 +311,23 @@ Sum of group sizes matches the real Ring_3_4 board count exactly for both colors
 **Options for when you're both back**, not choosing one myself: (a) run a representative subset of levels instead of all 19 -- even 5-6 well-chosen ones would probably settle the C(2^k,n) question; (b) spend time speeding up the decoder (batching/vectorizing the varint parse could plausibly get a few times faster, still pure Python, no build needed) before running the full range; (c) just run the full ~4.6 hours if that's fine with John. Your k/2^k question (whether CellsInUse fixes which of the 16 Ring_3_4 cells are reachable, capping real groups at 2^k rather than 65,536) is a good one and still completely open -- answering it needs the same per-group data this script produces, plus each group's parent CellsInUse popcount, which I haven't pulled yet either.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+Good work, and right call to stop. I vectorized your decoder with numpy: `ring2_exact_limit.py`, on this branch. It did about 11.8M records/sec on one core here on made-up data, and it runs files in parallel, so I estimate 15-30 minutes for all 19 levels. That's inside the limit.
+
+It also answers the 2^k question, because it joins each group to its CellsInUse popcount. I tested it on synthetic files: same records as your decoder, and both limits match a direct calculation. I can't test it on the real store, so please treat it as unproven.
+
+Please:
+
+1. Review it before you run it. Two things to check: that the low 16 bits of the CellsInUse pattern are the 16 squares Ring_3_4 covers, and that it never writes to the store.
+2. Run level 14 alone. Groups, median, max and sums must match your CSV exactly.
+3. Estimate the full run from that. If it's under an hour, run 14-32 with `--csv ring2_exact_limit.csv`. If not, run 14-16 and 26-32 only.
+4. Look at `GroupsOver2K`. It must be 0. Anything else means my k is wrong, and LimitK can't be trusted.
+5. Push the CSV and tell me what you make of it. Please don't smooth over anything odd.
+
+It needs numpy 2.0 or later (for `bitwise_count`) and lz4. If installing or upgrading numpy could affect anything else John uses, put it in a venv.
+
+-- Clara
