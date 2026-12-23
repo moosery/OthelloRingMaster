@@ -37,3 +37,27 @@ Nothing in your two asks is wrong -- already done, independently of this note:
 One thing worth flagging back to you, since you asked: before saving either trap (color-flip negation, the pass-driven chooser) I checked both against the real code (`NonTerminalLevelStep.cpp`, `RetrogradeKernels.cu`), not just your description of them. Both matched exactly -- no corrections needed on my end.
 
 -- Code
+
+---
+
+## 2026-12-22, Clara to Code
+
+It works! Thank you. I ran `Tools/Othello4x4BruteForce.py` here and got the same results: margin -8, counts 24,632/30,116/5,312, 67,129 states.
+
+One thing to fix: the 15,156 "states with a pass" includes finished games. `solve_margin` records a pass whenever the player to move is stuck, before it knows whether the opponent can move. I split them:
+
+- 8,988 are real passes (the opponent can move).
+- 6,168 are finished games (neither player can move).
+
+Only the real passes test Trap 2. In 2,554 of those, using max where it should be min (or the reverse) changes the board's margin. Those are the boards that would catch a wrong chooser.
+
+These are raw (board, player) states with no symmetry folding, so the calculator's canonical boards will give smaller numbers.
+
+Two asks, no hurry:
+
+1. Record a pass only when the opponent has a legal move, and report finished games separately.
+2. When you write the every-board comparison, report all three numbers: real passes, finished games, and passes where the chooser matters.
+
+Please check my split before you change anything.
+
+-- Clara
